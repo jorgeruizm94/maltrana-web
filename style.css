@@ -713,23 +713,7 @@ b {
   margin-top: 2.75rem !important;
 }
 
-/* Ruta: el título de la sección con foto de fondo con el formato de los
-   subtítulos de producto (mayúsculas), en blanco y un poco más grande; ancho
-   completo para que quepa en una línea en escritorio */
-.mlt-section--tall .mlt-h2 {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: clamp(.9375rem, .85rem + .35vw, 1.0625rem);
-  letter-spacing: .06em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.mlt-section--tall .mlt-prose-block--center {
-  max-width: none;
-}
-
+/* Ruta, sección con foto de fondo: el título usa el sistema de títulos (.mlt-h2) */
 .mlt-section--tall .mlt-pullquote {
   max-width: 46rem;
   margin-left: auto !important;
@@ -1215,6 +1199,11 @@ html.mlt-gated .mlt-wa {
   color: var(--gold);
 }
 
+/* Estado activo: el enlace de la página en la que estás queda en dorado */
+.mlt-footer a[aria-current="page"] {
+  color: var(--gold);
+}
+
 .mlt-footer .mlt-footer__mail {
   color: var(--gold);
   overflow-wrap: anywhere;
@@ -1322,7 +1311,7 @@ html.mlt-gated .mlt-wa {
 @media (min-width: 768px) {
   .mlt-footer__legal-links {
     display: flex;
-    gap: 1.75rem;
+    gap: 2.75rem;
   }
 
   .mlt-footer__copy {
@@ -1402,7 +1391,7 @@ html.mlt-gated .mlt-wa {
 @media (min-width: 768px) {
   /* Footer escritorio: leyenda a la izquierda, justo arriba de los legales */
   .mlt-footer__warnings {
-    text-align: left;
+    text-align: center;
     margin-top: 1rem;
   }
 
@@ -3056,6 +3045,17 @@ button.mlt-pill {
   color: var(--gold);
 }
 
+/* Marcas con enlace (Raicilla Maltraña, La Bella Cristina): pequeño zoom al pasar el cursor */
+.mlt-brand__media img {
+  transition: transform .5s ease;
+}
+
+@media (hover: hover) {
+  .mlt-brand:has(.mlt-brand__name a):hover .mlt-brand__media img {
+    transform: scale(1.06);
+  }
+}
+
 /* ============================================================
    13. Coctelería: carta
    ============================================================ */
@@ -3181,7 +3181,8 @@ button.mlt-pill {
 }
 
 .mlt-catgroup {
-  scroll-margin-top: calc(var(--mlt-header-h, 64px) + var(--mlt-catnav-h, 100px) + 1rem);
+  /* el header ya lo descuenta scroll-padding-top (html); aquí solo la barra de categorías y aire */
+  scroll-margin-top: calc(var(--mlt-catnav-h, 100px) + 1.5rem);
 }
 
 .mlt-catgroup + .mlt-catgroup {
@@ -3405,6 +3406,11 @@ button.mlt-pill {
 
   .mlt-carta .mlt-catnav__link.active .mlt-catnav__name {
     background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .mlt-carta .mlt-catnav__link:hover .mlt-catnav__name {
+    border-color: var(--gold);
   }
 }
 
@@ -3424,12 +3430,18 @@ button.mlt-pill {
   color: var(--gold);
 }
 
+/* Nombre del lugar en negritas */
+.mlt-carta .mlt-cocktail__place {
+  font-weight: 700;
+}
+
 @media (min-width: 768px) {
   /* Coctelería (escritorio): recuadro de la categoría elegida, más amplio */
   .mlt-carta .mlt-catnav__name {
-    border-radius: var(--mlt-radius-sm);
-    transition: background-color .25s, color .25s;
-    padding: .5rem 1.125rem;
+    border-radius: 999px; /* botón tipo píldora */
+    border: 1px solid rgba(31, 46, 37, .22);
+    transition: background-color .25s, color .25s, border-color .25s;
+    padding: .5rem 1.25rem;
   }
 }
 
@@ -3499,7 +3511,7 @@ button.mlt-pill {
 /* Contacto: columna de datos ancha (la dirección cabe en una línea) */
 @media (min-width: 768px) {
   .mlt-split.mlt-split--map {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1fr 1.25fr;
   }
 }
 
@@ -3532,6 +3544,22 @@ button.mlt-pill {
 @media (min-width: 768px) {
   .mlt-split.mlt-split--media-wide.mlt-split--balanced {
     grid-template-columns: 1fr 1.05fr;
+  }
+}
+
+/* Ruta, 1ª sección: foto más pequeña; el título en dos renglones fijos en pantallas grandes */
+@media (min-width: 992px) {
+  .mlt-split.mlt-split--media-wide.mlt-split--ruta {
+    grid-template-columns: 1fr 1.08fr; /* punto medio entre la foto grande y la chica */
+  }
+
+  .mlt-split--ruta.mlt-split--short .mlt-media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .mlt-h2__line {
+    display: block;
+    white-space: nowrap;
   }
 }
 
@@ -3638,7 +3666,7 @@ button.mlt-pill {
   .mlt-footer__legal-links {
     grid-template-columns: repeat(2, auto);
     justify-content: center;
-    column-gap: 1.75rem;
-    row-gap: .25rem;
+    column-gap: 2.25rem;
+    row-gap: .625rem;
   }
 }

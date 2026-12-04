@@ -192,7 +192,18 @@
     a.classList.toggle('active', on);
     if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
+  // Al picar una categoría: se marca de inmediato y la barra no cambia
+  // mientras la página baja (si no, iría marcando las categorías por las que pasa)
+  let fijada = null;
+  let soltar;
+  links.forEach((a) => a.addEventListener('click', () => {
+    fijada = a.hash.slice(1);
+    marcar(fijada);
+    clearTimeout(soltar);
+    soltar = setTimeout(() => { fijada = null; }, 1200);
+  }));
   const obs = new IntersectionObserver((entradas) => {
+    if (fijada) return;
     entradas.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); });
   }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
   grupos.forEach((g) => obs.observe(g));
