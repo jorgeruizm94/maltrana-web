@@ -312,7 +312,7 @@ button:focus:not(:focus-visible) {
 }
 
 .icon::before,
-.icon-agave::before {
+.icon-agave::before { 
   display: inline-block;
   font-family: "maltrana-icons" !important;
   font-style: normal;
@@ -766,29 +766,6 @@ button:focus-visible {
   margin-left: .05em;
 }
 
-/* Espacio reservado para una foto: fondo de marca con etiqueta */
-.photo-placeholder {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(120% 80% at 80% 0%, rgba(var(--gold-rgb), .18), transparent 60%), linear-gradient(160deg, var(--placeholder-top) 0%, var(--placeholder-bottom) 100%);
-}
-
-.photo-placeholder::before {
-  content: attr(data-placeholder);
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  padding: .25rem .5rem;
-  border-radius: var(--radius-sm);
-  font-size: .75rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: rgba(var(--text-rgb), .6);
-  background: rgba(var(--black-rgb), .25);
-  max-width: calc(100% - 5rem); /* no choca con la flecha */
-}
-
 .section {
   padding-block: var(--section-padding-y);
   background: var(--band);
@@ -853,7 +830,6 @@ button:focus-visible {
 
 .tabs .list li::before,
 .pillar__list li::before {
-  content: "";
   position: absolute;
   left: 0;
   top: .15em;
@@ -3484,23 +3460,6 @@ button.pill {
 /* ============================================================
    13. Coctelería: carta
    ============================================================ */
-
-.cocktail__media .photo-placeholder::before {
-  top: .375rem;
-  left: .375rem;
-  font-size: .625rem;
-  padding: .125rem .25rem;
-  max-width: calc(100% - .75rem);
-}
-
-.carta .photo-placeholder {
-  background: var(--cream-deep);
-}
-
-.carta .photo-placeholder::before {
-  background: rgba(var(--green-ink-rgb), .08);
-  color: rgba(var(--green-ink-rgb), .6);
-}
 
 .cocktails {
   display: grid;

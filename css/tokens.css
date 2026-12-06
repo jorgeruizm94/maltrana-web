@@ -72,11 +72,8 @@
   --on-gold:#1A1713; /* texto e íconos sobre fondo dorado */
 
   /* Secciones crema: fondos y tintas de texto (contraste AA sobre #F1EBDD) */
-  --cream:#F1EBDD; --cream-light:#FBF8F1; --cream-deep:#E6DDC8;
+  --cream:#F1EBDD; --cream-light:#FBF8F1;
   --ink:#2A2724; --green-ink:#1F2E25; --gold-ink:#7A5C28; --amber-ink:#B5651A;
-
-  /* Espacio para foto pendiente (degradado verde) */
-  --placeholder-top:#2C4537; --placeholder-bottom:#17241D;
 
   /* Colores en números (R, G, B) para usarlos con transparencia.
      Ejemplo: rgba(var(--text-rgb), .6) = blanco al 60%.
