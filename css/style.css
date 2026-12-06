@@ -2176,10 +2176,27 @@ html.gated {
   inset: 0;
   z-index: -1;
   /* degradado solo en la parte baja (detrás del texto); la foto se ve casi completa */
-  background: linear-gradient(to top, rgba(var(--shade-rgb), .72) 0%, rgba(var(--shade-rgb), .3) 28%, rgba(var(--shade-rgb), 0) 48%);
+  background: linear-gradient(to top, rgba(var(--shade-rgb), .82) 0%, rgba(var(--shade-rgb), .42) 28%, rgba(var(--shade-rgb), 0) 48%);
   /* velo verde oscuro del brandbook (--band-deep) que aparece al pasar el cursor */
   box-shadow: inset 0 0 0 100vmax rgba(var(--veil-light-rgb), 0);
   transition: box-shadow .35s ease;
+}
+
+/* Celular, Raicillas Maltraña: su foto tiene fondo blanco, así que el degradado
+   es un poco más fuerte detrás del texto y se desvanece poco a poco
+   (varios pasos para que la transición sea suave) antes de llegar a las botellas.
+   Va después de .tile::after a propósito: si estuviera antes, no se aplicaría. */
+@media (max-width: 767.98px) {
+  .tile--raicillas-maltrana::after {
+    background: linear-gradient(to top,
+      rgba(var(--shade-rgb), .8) 0%,
+      rgba(var(--shade-rgb), .72) 18%,
+      rgba(var(--shade-rgb), .58) 32%,
+      rgba(var(--shade-rgb), .4) 42%,
+      rgba(var(--shade-rgb), .22) 50%,
+      rgba(var(--shade-rgb), .08) 56%,
+      rgba(var(--shade-rgb), 0) 60%);
+  }
 }
 
 /* ------------------------------------------------------------
