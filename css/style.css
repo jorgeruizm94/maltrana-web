@@ -1,0 +1,3986 @@
+/* ============================================================
+   Maltraña · style.css
+   Se carga después de tokens.css. No depende de ninguna librería externa.
+   Las clases de acomodo (row, col-md-3, d-flex, mt-3…) llevan los nombres
+   de Bootstrap, pero están escritas aquí.
+   Breakpoints: < 768px celular · ≥ 768px (md) tablet y escritorio.
+   Índice:
+     0. Base: estilos iniciales del navegador · acomodo responsive · íconos
+     1. Base: tipografía, secciones, botones y medios
+        Componentes propios: botón, menú, ventana, pestañas, acordeón, migas
+     2. Header y menú
+     3. Footer
+     4. Aviso de mayoría de edad
+     5. WhatsApp flotante (celular)
+     6. Encabezado de página (hero)
+     7. Inicio: mosaico (bento) e ícono agave → flecha
+     8. Bloques compartidos: texto + foto, cita y cierres
+     9. Raicillas Maltraña: ficha de producto
+     10. Raicilla: proceso contado como relato
+     11. Distribución: pilares
+     12. Maltraña: marcas
+     13. Coctelería: carta
+     14. Contacto
+     15. Espaciado general de secciones (celular)
+   ============================================================ */
+
+/* ============================================================
+   0. Base: estilos iniciales del navegador
+   Iguala cómo se ven los elementos en todos los navegadores
+   (solo para las etiquetas que usa el sitio).
+   ============================================================ */
+
+:root {
+  color-scheme: dark; /* barras de desplazamiento y controles del navegador en tono oscuro */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: .9375rem; /* 15px texto informativo */
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--band);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  margin-bottom: .5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: inherit;
+}
+
+h1 {
+  font-size: calc(1.375rem + 1.5vw);
+}
+
+h2 {
+  font-size: calc(1.325rem + .9vw);
+}
+
+h3 {
+  font-size: calc(1.3rem + .6vw);
+}
+
+@media (min-width: 1200px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+  }
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+ol,
+ul {
+  padding-left: 2rem;
+}
+
+ol,
+ul,
+dl {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin-bottom: .5rem;
+  margin-left: 0;
+}
+
+blockquote,
+figure {
+  margin: 0 0 1rem;
+}
+
+strong {
+  font-weight: bolder;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+button {
+  margin: 0;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-transform: none;
+  -webkit-appearance: button;
+  appearance: button;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+::-moz-focus-inner {
+  padding: 0;
+  border-style: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   Acomodo responsive: contenedor, filas/columnas y utilidades
+   Mismos nombres que Bootstrap 5.3, pero solo las clases que usa
+   el sitio. Breakpoints: sm ≥ 576px · md ≥ 768px.
+   ============================================================ */
+
+/* Contenedor: ancho completo con margen a los lados; máximo 1320px */
+.container-xxl {
+  --gutter-x: var(--page-gutter);
+  width: 100%;
+  padding-right: calc(var(--gutter-x) * .5);
+  padding-left: calc(var(--gutter-x) * .5);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 1400px) {
+  .container-xxl {
+    max-width: 1320px;
+  }
+}
+
+/* Filas y columnas */
+.row {
+  --gutter-x: 1.5rem;
+  --gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--gutter-y));
+  margin-right: calc(-.5 * var(--gutter-x));
+  margin-left: calc(-.5 * var(--gutter-x));
+}
+
+.row > * {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--gutter-x) * .5);
+  padding-left: calc(var(--gutter-x) * .5);
+  margin-top: var(--gutter-y);
+}
+
+.gy-4 {
+  --gutter-y: 1.5rem;
+}
+
+.col-6 {
+  flex: 0 0 auto;
+  width: 50%;
+}
+
+.col-12 {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+/* Utilidades */
+.d-flex { display: flex !important; }
+.d-none { display: none !important; }
+.position-relative { position: relative !important; }
+.w-100 { width: 100% !important; }
+.flex-column { flex-direction: column !important; }
+.flex-wrap { flex-wrap: wrap !important; }
+.justify-content-center { justify-content: center !important; }
+.justify-content-between { justify-content: space-between !important; }
+.align-items-center { align-items: center !important; }
+.m-0 { margin: 0 !important; }
+.mx-auto { margin-right: auto !important; margin-left: auto !important; }
+.mt-1 { margin-top: .25rem !important; }
+.mt-3 { margin-top: 1rem !important; }
+.mt-5 { margin-top: 3rem !important; }
+.me-2 { margin-right: .5rem !important; }
+.py-2 { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+.gap-2 { gap: .5rem !important; }
+.gap-3 { gap: 1rem !important; }
+.text-center { text-align: center !important; }
+
+/* Header fijo arriba al hacer scroll */
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+/* Texto solo para lectores de pantalla */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Todo el recuadro es clicable: el enlace se estira sobre su contenedor */
+.stretched-link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+@media (min-width: 576px) {
+  .flex-sm-row { flex-direction: row !important; }
+  .gap-sm-3 { gap: 1rem !important; }
+}
+
+@media (min-width: 768px) {
+  .col-md-3 {
+    flex: 0 0 auto;
+    width: 25%;
+  }
+
+  .d-md-flex { display: flex !important; }
+  .d-md-none { display: none !important; }
+  .flex-md-column { flex-direction: column !important; }
+  .justify-content-md-center { justify-content: center !important; }
+  .align-items-md-center { align-items: center !important; }
+  .mx-md-auto { margin-right: auto !important; margin-left: auto !important; }
+  .mt-md-3 { margin-top: 1rem !important; }
+  .pt-md-3 { padding-top: 1rem !important; }
+  .gap-md-3 { gap: 1rem !important; }
+}
+
+/* Íconos: fuente propia hecha en IcoMoon (assets/fonts/maltrana-icons.woff).
+   <i class="icon icon-whatsapp" aria-hidden="true"></i>
+   Toman el color del texto y miden 1em (el agave es un poco más ancho).
+   El agave usa solo .icon-agave (sin .icon) porque .tile__arrow i y
+   .textlink__icon .icon se refieren a la flecha que aparece al pasar el cursor. */
+@font-face {
+  font-family: "maltrana-icons";
+  src: url("../assets/fonts/maltrana-icons.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.icon::before,
+.icon-agave::before {
+  display: inline-block;
+  font-family: "maltrana-icons" !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1;
+  vertical-align: -.0625em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-whatsapp::before { content: "\f000"; }
+.icon-instagram::before { content: "\f001"; }
+.icon-geo-alt-fill::before { content: "\f002"; }
+.icon-facebook::before { content: "\f003"; }
+.icon-arrow-up-right::before { content: "\f004"; }
+.icon-arrow-right::before { content: "\f005"; }
+.icon-arrow-down::before { content: "\f006"; }
+.icon-agave::before { content: "\f007"; }
+
+/* ============================================================
+   1. Base: tipografía, secciones, botones y medios
+   ============================================================ */
+
+
+/* enlaces #sección no quedan bajo el header fijo */
+html {
+  scroll-padding-top: var(--site-header-height);
+}
+
+@media (min-width: 992px) {
+  .h2__line {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* ============================================================
+   Componentes propios
+   Sus estados los ponen main.js y age-gate.js:
+     .is-open       abierto (menú, acordeón, ventana)
+     .is-collapsing animando la altura al abrir o cerrar
+     .active        opción elegida (menú, pestaña, idioma)
+   ============================================================ */
+
+/* ---------- Botón ---------- */
+.btn {
+  display: inline-block;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border: 1px solid var(--btn-border-color);
+  border-radius: var(--btn-border-radius);
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out;
+}
+
+.btn:hover {
+  border-color: var(--btn-hover-border-color);
+  background-color: var(--btn-hover-bg);
+  color: var(--btn-hover-color);
+}
+
+.btn:active {
+  border-color: var(--btn-active-border-color);
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-color);
+}
+
+/* ---------- Header: barra de navegación ---------- */
+.navbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar > .container-xxl {
+  display: flex;
+  flex-wrap: inherit;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__brand {
+  margin-right: 1rem;
+  font-size: 1.25rem;
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.navbar__nav {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  display: block;
+  padding: .5rem 0;
+  color: rgba(var(--text-rgb), .78);
+  text-decoration: none;
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible,
+.navbar__link.active {
+  color: var(--gold);
+}
+
+.navbar__collapse {
+  flex-basis: 100%;
+  flex-grow: 1;
+  align-items: center;
+}
+
+/* Botón hamburguesa (el ícono cambia a cruz con el menú abierto) */
+.navbar__toggler {
+  padding: .25rem .75rem;
+  border: 1px solid transparent;
+  border-radius: .375rem;
+  background: transparent;
+  color: rgba(var(--text-rgb), .78);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.navbar__toggler-icon {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center / 100% no-repeat;
+}
+
+@media (max-width: 767.98px) {
+  /* Celular: el menú se despliega con el botón hamburguesa */
+  .navbar__collapse:not(.is-open):not(.is-collapsing) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Tablet y escritorio: menú siempre abierto, en fila */
+  .navbar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .navbar__nav {
+    flex-direction: row;
+  }
+
+  .navbar__collapse {
+    display: flex !important;
+  }
+
+  .navbar__toggler {
+    display: none;
+  }
+
+  .actions .btn {
+    padding-inline: 2.25rem;
+  }
+}
+
+/* Despliegue con animación de altura (menú de celular y acordeón) */
+.is-collapsing {
+  height: 0;
+  overflow: hidden;
+  transition: height .35s ease;
+}
+
+/* ---------- Ventana modal (aviso de mayoría de edad) ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: 0;
+  background: rgba(var(--veil-strong-dark-rgb), .35);
+  opacity: 0;
+  transition: opacity .15s linear;
+}
+
+.modal.is-visible {
+  display: block;
+}
+
+.modal.is-open {
+  opacity: 1;
+}
+
+.modal__dialog {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - 1rem);
+  margin: .5rem;
+  pointer-events: none;
+  transform: translate(0, -50px);
+  transition: transform .3s ease-out;
+}
+
+.modal.is-open .modal__dialog {
+  transform: none;
+}
+
+@media (min-width: 576px) {
+  .modal__dialog {
+    max-width: 500px;
+    min-height: calc(100% - 3.5rem);
+    margin: 1.75rem auto;
+  }
+}
+
+.modal__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-clip: padding-box;
+  pointer-events: auto;
+}
+
+/* ---------- Pestañas (ficha de producto, tablet y escritorio) ---------- */
+.tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem var(--tab-gap);
+}
+
+.tabs__tab {
+  display: block;
+  padding: .5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-color-60);
+  transition: color .15s ease-in-out, border-color .15s ease-in-out;
+}
+
+.tabs__tab:hover,
+.tabs__tab:focus-visible {
+  border-bottom-color: currentcolor;
+  color: var(--text-color);
+}
+
+.tabs__tab.active {
+  border-bottom-color: currentcolor;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+/* ---------- Acordeón (ficha de producto, celular) ---------- */
+.accordion__item {
+  border-bottom: 1px solid var(--text-color-20);
+  color: var(--text-color);
+}
+
+.accordion__item:last-child {
+  border-bottom: 0;
+}
+
+.accordion__header {
+  margin-bottom: 0;
+}
+
+.accordion__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--text-color);
+  text-align: left;
+  overflow-anchor: none;
+}
+
+/* flecha: gira al abrir */
+.accordion__button::after {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: auto;
+  content: "";
+  background-image: var(--chevron);
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
+  transition: transform .2s ease-in-out;
+}
+
+.accordion__button[aria-expanded="true"]::after {
+  transform: rotate(-180deg);
+}
+
+.accordion__collapse:not(.is-open):not(.is-collapsing) {
+  display: none;
+}
+
+.accordion__body {
+  padding: .25rem 0;
+}
+
+/* ---------- Migas de pan ---------- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb__item + .breadcrumb__item {
+  padding-left: .5rem;
+}
+
+.breadcrumb__item + .breadcrumb__item::before {
+  float: left;
+  padding-right: .5rem;
+  color: rgba(var(--text-rgb), .45);
+  content: "/";
+}
+
+.breadcrumb__item.active {
+  color: var(--gold);
+}
+
+/* Sin animaciones si el sistema pide reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .modal,
+  .modal__dialog,
+  .is-collapsing,
+  .tabs__tab,
+  .accordion__button::after {
+    transition: none;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Divisor: línea · ornamento · línea */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+/* mismo dorado que el ornamento */
+.divider__line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--gold-ornament);
+}
+
+.divider__ornament {
+  width: 104px;
+  height: auto;
+  flex: none;
+}
+
+/* Listas y párrafos de las pestañas */
+.list {
+  margin: 0;
+  padding-left: 1.125rem;
+}
+
+.list li {
+  margin-bottom: .5rem;
+}
+
+.list li:last-child {
+  margin-bottom: 0;
+}
+
+.list li::marker {
+  color: var(--accent);
+}
+
+.prose p {
+  margin: 0 0 1.25em;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Botones de marca: colores y medidas (la base del botón está en "Componentes") */
+.btn {
+  --btn-padding-x: 1.75rem;
+  --btn-padding-y: .625rem;
+  --btn-font-size: .9375rem;
+  --btn-font-weight: 600;
+  --btn-color: var(--on-gold);
+  --btn-bg: var(--gold);
+  --btn-border-color: var(--gold);
+  --btn-hover-color: var(--on-gold);
+  --btn-hover-bg: var(--gold-hover);
+  --btn-hover-border-color: var(--gold-hover);
+  --btn-active-color: var(--on-gold);
+  --btn-active-bg: var(--gold-active);
+  --btn-active-border-color: var(--gold-active);
+  --btn-border-radius: 999px; /* botones: muy redondeados */
+  min-width: 7.5rem;
+  letter-spacing: .08em;
+  text-transform: uppercase; /* botones de llamado a la acción en mayúsculas */
+}
+
+.btn--outline {
+  --btn-color: var(--text);
+  --btn-bg: transparent;
+  --btn-border-color: rgba(var(--text-rgb), .55);
+  --btn-hover-color: var(--on-gold);
+  --btn-hover-bg: var(--text);
+  --btn-hover-border-color: var(--text);
+}
+
+/* Marca registrada: pequeña y elevada, sin mover el interlineado */
+.registered {
+  font-size: .55em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: .05em;
+}
+
+/* Espacio reservado para una foto: fondo de marca con etiqueta */
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(120% 80% at 80% 0%, rgba(var(--gold-rgb), .18), transparent 60%), linear-gradient(160deg, var(--placeholder-top) 0%, var(--placeholder-bottom) 100%);
+}
+
+.photo-placeholder::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: .25rem .5rem;
+  border-radius: var(--radius-sm);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(var(--text-rgb), .6);
+  background: rgba(var(--black-rgb), .25);
+  max-width: calc(100% - 5rem); /* no choca con la flecha */
+}
+
+.section {
+  padding-block: var(--section-padding-y);
+  background: var(--band);
+}
+
+.section--alt {
+  background: var(--band);
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+  isolation: isolate;
+  box-shadow: var(--shadow-img);
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--font-size-display);
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+}
+
+.subtitle {
+  margin: -.875rem 0 1.5rem;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: var(--font-size-small);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.prose-block p {
+  margin: 0 0 1em;
+  line-height: 1.5;
+}
+
+.prose-block p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-block--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Viñetas de agave en las pestañas de producto */
+.tabs .list,
+.pillar__list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.tabs .list li,
+.pillar__list li {
+  position: relative;
+  padding-left: 1.625rem;
+}
+
+.tabs .list li::before,
+.pillar__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .15em;
+  width: 1.05rem;
+  height: 1.05rem;
+  content: "\f007";
+  font-family: "maltrana-icons";
+  font-size: .933rem;
+  padding-top: 1px;
+  line-height: 1.05rem;
+  text-align: center;
+  color: var(--gold-ornament);
+}
+
+/* Botón a todo lo ancho en celular (alcance del pulgar) */
+.btn--block {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .btn--block {
+    width: auto;
+  }
+}
+
+/* Fotos dentro de .media */
+.media picture,
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.media img {
+  object-fit: cover;
+}
+
+/* Negritas solo en frases clave dentro del texto */
+strong,
+b {
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Etiqueta pequeña sobre un título */
+.eyebrow {
+  margin: 0 0 .5rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Textos más anchos: aprovechar el espacio de los lados */
+.prose-block {
+  max-width: 80ch;
+}
+
+/* Título y subtítulo juntos; el texto va separado */
+.h2 + .subtitle {
+  margin-top: -1.125rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Sección con foto de fondo oscurecida (Filosofía) */
+.section--photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.section__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(var(--veil-dark-rgb), .86);
+}
+
+/* Grupo de botones lado a lado (en celular, uno debajo del otro) */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  /* más separación entre botones lado a lado */
+  .actions {
+    gap: 1.25rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Maltraña: Filosofía y Portafolio con caja de texto angosta, para que el texto tenga protagonismo */
+.section--photo .prose-block--center,
+.prose-block--reading {
+  max-width: 46rem;
+}
+
+/* Enlaces de texto (Ruta de la Raicilla): se leen como hipervínculos, no como botones.
+   Ícono: agave en reposo → flecha en diagonal al pasar el cursor (como el mosaico de Inicio) */
+.textlinks {
+  list-style: none;
+  margin: 2.75rem 0 0; /* separado del texto: es un segmento aparte */
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+}
+
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: var(--font-size-small);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+  transition: color .2s ease;
+}
+
+.textlink__icon {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.textlink__icon > * {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity .3s, transform .3s;
+}
+
+/* El agave toma el color del texto */
+.textlink__agave {
+  font-size: .856em;
+}
+
+.textlink__agave::before {
+  position: relative;
+  top: .11em;
+}
+
+.textlink__icon .icon {
+  font-size: .9em;
+  opacity: 0;
+  transform: scale(.6);
+}
+
+.textlink:hover .textlink__agave,
+.textlink:focus-visible .textlink__agave {
+  opacity: 0;
+  transform: scale(.6);
+}
+
+.textlink:hover .icon,
+.textlink:focus-visible .icon {
+  opacity: 1;
+  transform: none;
+}
+
+/* En secciones crema (crema): texto en dorado oscuro; al pasar el cursor, dorado */
+.section--cream .h2 {
+  color: var(--green-ink);
+}
+
+.section--cream .textlink {
+  color: var(--gold-ink);
+}
+
+.section--cream .textlink:hover,
+.section--cream .textlink:focus-visible {
+  color: var(--gold);
+}
+
+.section--cream .subtitle {
+  color: var(--gold-ink);
+}
+
+.section--cream .pullquote {
+  color: var(--gold);
+}
+
+/* "Nuestro proceso" (Raicilla) con fondo crema: texto verde oscuro, acentos dorados */
+.section--cream {
+  --section-alt-bg: var(--cream); /* fondo del título fijo */
+}
+
+.section--cream .story__text {
+  color: rgba(var(--green-ink-rgb), .9);
+}
+
+.section--cream .pullquote__name {
+  color: var(--green-ink);
+}
+
+.section--cream .story__text strong {
+  color: var(--gold);
+}
+
+.section--cream .story__stage,
+.section--cream .story__media {
+  box-shadow: 0 1px 2px rgba(var(--shadow-cream-rgb), .10), 0 18px 38px -18px rgba(var(--shadow-cream-rgb), .34);
+}
+
+.section--cream .brand__name,
+.section--cream .brand__name a {
+  color: var(--green-ink);
+}
+
+.section--cream .brand:hover .brand__name a {
+  color: var(--gold-ink);
+}
+
+/* Sombra de las fotos en secciones crema: tono del crema, más oscuro y suave (no negro) */
+.section--cream .media {
+  box-shadow: 0 1px 2px rgba(var(--shadow-cream-rgb), .10), 0 18px 38px -18px rgba(var(--shadow-cream-rgb), .34);
+}
+
+/* Sección con foto de fondo más alta que una tira */
+.section--tall {
+  display: flex;
+  align-items: center;
+  min-height: clamp(26rem, 42vw, 38rem);
+}
+
+.section--tall > .container-xxl {
+  width: 100%;
+}
+
+/* Profundidad: verde más oscuro arriba que se desvanece hacia el verde de fondo */
+/* Degradado largo y suave: arriba un verde apenas más oscuro, baja poco a poco
+   y solo al final se vuelve transparente y deja el verde de fondo */
+.section--depth {
+  background:
+    linear-gradient(180deg,
+      rgba(var(--veil-rgb), 1) 0%,
+      rgba(var(--veil-rgb), .65) 55%,
+      rgba(var(--veil-rgb), 0) 100%),
+    var(--band);
+}
+
+/* Versión más ligera (Distribución) */
+.section--depth-soft {
+  background:
+    linear-gradient(180deg,
+      rgba(var(--veil-rgb), .6) 0%,
+      rgba(var(--veil-rgb), .38) 55%,
+      rgba(var(--veil-rgb), 0) 100%),
+    var(--band);
+}
+
+/* Más aire entre el título y la frase en dorado (Ruta, sección con foto de fondo) */
+.section--tall .h2 + .pullquote {
+  margin-top: 2.75rem !important;
+}
+
+/* Ruta, sección con foto de fondo: el título usa el sistema de títulos (.h2) */
+.section--tall .pullquote {
+  max-width: 46rem;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Verde un poco más oscuro que el de fondo: separa dos secciones seguidas (Distribución, pilares) */
+.section--deep {
+  background: var(--green-deep);
+}
+
+/* Velo un poco más ligero (Ruta: que se alcance a ver el logo de la chamarra) */
+.section--photo-soft::after {
+  background: rgba(var(--veil-dark-rgb), .74);
+}
+
+/* Páginas legales: un poco más ancho que el bloque de lectura */
+.prose-block--legal {
+  max-width: 50rem;
+}
+
+/* Apartados dentro de un texto legal (Términos, Cookies, Consumo) */
+.legal__heading {
+  margin: 2.25rem 0 .75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.prose-block--legal .list {
+  margin-bottom: 1em;
+}
+
+.prose-block--wide {
+  max-width: 64rem;
+}
+
+/* Pilares con fondo crema: textos verde oscuro, íconos y flechas dorados */
+.section--cream {
+  background: var(--cream);
+  color: var(--green-ink);
+}
+
+/* Presentación corta bajo la portada (Coctelería) */
+.section--intro {
+  padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+/* ============================================================
+   2. Header y menú
+   ============================================================ */
+
+.site-header {
+  background: rgba(var(--veil-strong-rgb), .88); /* un tono más oscuro que --surface */
+  border-bottom: 1px solid rgba(var(--text-rgb), .05); /* filete apenas perceptible */
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+@media (min-width: 768px) {
+  /* Escritorio: más fondo de header debajo del menú (los elementos no se mueven) */
+  .site-header {
+    padding-bottom: .875rem;
+  }
+
+  /* Tablet y escritorio (≥ 768px): logo centrado con redes e idioma a su altura,
+           menú debajo. Más bajo que antes: ~120px */
+  .site-header .navbar {
+    padding-block: .75rem .25rem;
+  }
+
+  .site-header .navbar__brand {
+    padding-block: .25rem;
+  }
+
+  /* aire entre logo y menú */
+  .site-header .navbar__collapse {
+    margin-top: 1rem !important;
+  }
+
+  .site-header .navbar__nav {
+    gap: 2.25rem;
+  }
+
+  /* redes juntas entre sí */
+  .site-header .social {
+    gap: 0;
+  }
+}
+
+.site-header__logo {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+
+
+/* área táctil 48px */
+.site-header .navbar__link {
+  font-size: var(--font-size-menu);
+  letter-spacing: .02em;
+  padding-block: .75rem;
+  transition: color .2s;
+}
+
+.site-header__utils {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1rem 0 .5rem;
+}
+
+.social {
+  display: flex;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  color: var(--text);
+  font-size: 1.875rem; /* íconos 30px */
+  text-decoration: none;
+}
+
+.social a:hover {
+  color: var(--gold);
+}
+
+/* Idioma: enlace a la versión en inglés */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text);
+  font-size: 1.0625rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lang:hover {
+  color: var(--gold);
+}
+
+@media (min-width: 768px) {
+  .site-header__logo {
+    height: 32px;
+  }
+
+  .site-header .navbar__link {
+    padding-block: .375rem;
+  }
+
+  .site-header__utils {
+    position: absolute; /* superposición puntual: permitido */
+    top: .125rem; /* arriba, sin alinearse al logo */
+    right: calc(var(--gutter-x) * .5);
+    padding: 0;
+    align-items: center; /* iconos centrados con "English" */
+    gap: 1rem; /* redes e idioma más cerca */
+  }
+
+  /* 20px en tablet/escritorio */
+  .social a {
+    min-width: 34px;
+    min-height: 36px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .site-header__logo {
+    height: 36px;
+  }
+
+  .site-header .navbar__nav {
+    gap: 3.75rem;
+  }
+}
+
+/* Página detrás del aviso: oscura y desenfocada. Al responder "Sí"
+   se quita la clase y la página se aclara con una transición. */
+.site-header,
+main,
+.site-footer,
+.whatsapp {
+  transition: filter .6s ease;
+}
+
+/* difuminado un poco menor */
+html.gated .site-header,
+html.gated main,
+html.gated .site-footer,
+html.gated .whatsapp {
+  filter: blur(8px) brightness(.4);
+}
+
+/* En el header y footer se distingue en dorado */
+.social .social__whatsapp {
+  color: var(--gold);
+}
+
+.social .social__whatsapp:hover {
+  color: var(--text);
+}
+
+@media (max-width: 767.98px) {
+  .site-header .navbar__collapse {
+    margin-top: 2rem; /* aire entre el logo y el menú */
+    max-height: calc(100svh - 5rem);
+    overflow-y: auto; /* si no cabe, se desplaza hacia abajo */
+    overflow-x: hidden;
+    overscroll-behavior: contain; /* nunca de lado */
+  }
+
+  .site-header .navbar__nav {
+    border-top: 1px solid rgba(var(--text-rgb), .14);
+  }
+
+  .site-header .navbar__nav > .navbar__item {
+    border-bottom: 1px solid rgba(var(--text-rgb), .14);
+  }
+
+  .site-header .navbar__nav .navbar__link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    font-size: 1.25rem;
+    padding-block: .6875rem;
+    text-align: left;
+  }
+
+  /* Idioma: botón largo con contorno blanco; "English" a la izquierda */
+  .site-header__utils {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1.5rem 0 1rem;
+  }
+
+  .site-header__utils > .lang {
+    order: -1;
+  }
+
+  .site-header .lang {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 1.125rem;
+    border: 1px solid rgba(var(--text-rgb), .75);
+    border-radius: 999px;
+    font-size: 1.125rem;
+    color: var(--text);
+  }
+
+  .site-header .social {
+    justify-content: center;
+  }
+
+  /* el botón flotante ya es dorado */
+  .site-header .social .social__whatsapp {
+    color: var(--text);
+  }
+
+  html.menu-open main,
+  html.menu-open .site-footer,
+  html.menu-open .whatsapp {
+    filter: blur(4px) brightness(.5);
+    transition: filter .3s ease;
+  }
+
+  /* la página no se mueve mientras el menú está abierto */
+  html.menu-open {
+    overflow: hidden;
+  }
+
+  html.menu-open .menu-veil {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1019;
+    background: rgba(var(--black-rgb), .15);
+  }
+}
+
+/* Hamburguesa → cruz cuando el menú está abierto */
+.site-header .navbar__toggler[aria-expanded="true"] .navbar__toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-width='2' d='M8 8l14 14M22 8L8 22'/%3e%3c/svg%3e");
+}
+
+/* Con el menú abierto: el resto se oscurece y se difumina; picar fuera lo cierra */
+.menu-veil {
+  display: none;
+}
+
+/* ============================================================
+   3. Footer
+   ============================================================ */
+
+.site-footer .divider {
+  gap: 1.5rem;
+}
+
+.site-footer .divider__line {
+  flex: 1 1 auto;
+}
+
+.site-footer .divider__ornament {
+  width: 120px;
+}
+
+.site-footer .social a {
+  justify-content: flex-start;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* en el footer, blanco */
+.site-footer .social .social__whatsapp {
+  color: var(--text);
+}
+
+.site-footer .social .social__whatsapp:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 767.98px) {
+  .site-footer .site-footer__contact .social a {
+    justify-content: center;
+  }
+
+  .site-footer__contact .social {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  /* Footer en celular: contacto, correo, redes y legales centrados */
+  .site-footer__contact {
+    text-align: center;
+  }
+
+  .site-footer__legal-links {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .site-footer__copy {
+    text-align: center;
+  }
+
+  /* Footer en celular */
+  .site-footer__nav {
+    text-align: center;
+  }
+
+  .site-footer__sub::before {
+    display: none;
+  }
+
+  /* Footer: los 4 enlaces legales de dos en dos */
+  .site-footer__legal-links {
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    column-gap: 2.25rem;
+    row-gap: .625rem;
+  }
+}
+
+.site-footer {
+  background: var(--footer);
+  padding-block: 2rem .75rem;
+  font-size: 1rem;
+}
+
+.site-footer__logo {
+  width: 170px;
+  height: auto;
+}
+
+.site-footer__brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.site-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer a {
+  color: var(--text);
+  text-decoration: none;
+  display: inline-block;
+  padding-block: .25rem;
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+/* Estado activo: el enlace de la página en la que estás queda en dorado */
+.site-footer a[aria-current="page"] {
+  color: var(--gold);
+}
+
+.site-footer .site-footer__mail {
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.site-footer .site-footer__mail:hover {
+  color: var(--text);
+}
+
+.site-footer__legal a {
+  padding-block: .25rem;
+}
+
+.site-footer__legal p {
+  padding-block: .25rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer a {
+    padding-block: .1875rem;
+  }
+
+  /* pegados a la línea de arriba */
+  .site-footer__legal a {
+    padding-block: .375rem;
+  }
+}
+
+.site-footer__parent {
+  margin: 0;
+  padding-block: .25rem;
+  font-weight: 400;
+  letter-spacing: .02em;
+  color: var(--text);
+}
+
+.site-footer__sub {
+  display: inline-block;
+  text-align: left;
+  position: relative;
+  padding-left: .875rem;
+  font-size: var(--font-size-small);
+}
+
+.site-footer__sub a {
+  color: rgba(var(--text-rgb), .8);
+}
+
+/* Filete blanco que agrupa los submenús; empieza y termina a la altura del texto */
+.site-footer__sub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .65rem;
+  bottom: .65rem;
+  width: 1px;
+  background: rgba(var(--text-rgb), .4);
+}
+
+@media (min-width: 768px) {
+  .site-footer__sub::before {
+    top: .5rem;
+    bottom: .5rem;
+  }
+
+  .site-footer__parent {
+    padding-block: .1875rem;
+  }
+}
+
+/* Footer: leyendas centradas bajo el ornamento; legales agrupados; derechos al final */
+.site-footer__warnings {
+  margin: .75rem 0 0;
+  text-align: center;
+  font-size: var(--font-size-small);
+  color: rgba(var(--text-rgb), .8);
+}
+
+/* 15px: el texto más chico */
+.site-footer__legal {
+  font-size: var(--font-size-small);
+  margin-top: 1.25rem;
+}
+
+.site-footer__legal-links {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__legal-links a {
+  padding-block: .25rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer__legal-links a {
+    padding-block: .125rem;
+  }
+}
+
+.site-footer__copy {
+  margin-top: 1rem !important;
+  color: rgba(var(--text-rgb), .7);
+}
+
+@media (min-width: 768px) {
+  .site-footer__legal-links {
+    display: flex;
+    gap: 2.75rem;
+  }
+
+  .site-footer__copy {
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .site-footer__sub {
+    display: block;
+    text-align: center;
+    padding-left: 0;
+  }
+
+  .site-footer__legal-links a {
+    padding-block: .125rem;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Footer escritorio: leyenda a la izquierda, justo arriba de los legales */
+  .site-footer__warnings {
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .site-footer__legal {
+    margin-top: .5rem;
+    align-items: flex-end !important;
+  }
+}
+
+/* ============================================================
+   4. Aviso de mayoría de edad
+   ============================================================ */
+
+.agegate .btn {
+  white-space: nowrap;
+}
+
+.agegate__actions .btn {
+  --btn-padding-x: 1.5rem;
+  --btn-padding-y: .5rem;
+  --btn-font-size: .8125rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+html.gated {
+  overflow: hidden;
+}
+
+/* Aviso de edad */
+.agegate .modal__content {
+  padding: 3rem 1.75rem 2.75rem;
+}
+
+.agegate .modal__dialog {
+  max-width: 660px;
+  padding-inline: .75rem;
+}
+
+@media (min-width: 576px) {
+  .agegate .modal__content {
+    padding: 3.5rem 3.5rem 3rem;
+  }
+
+  /* una oración por renglón */
+  .agegate__text--note span {
+    display: block;
+  }
+}
+
+/* Aviso de edad: logo · título · botones · nota pequeña */
+.agegate__title:focus {
+  outline: none;
+}
+
+.agegate__step {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  gap: 2rem;
+}
+
+.agegate__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-wrap: balance;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  max-width: 30ch;
+}
+
+/* pegado al título */
+.agegate__text {
+  max-width: 52ch;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.agegate .modal__content {
+  border-radius: var(--radius);
+  align-items: center;
+  gap: 1.75rem;
+  text-align: center;
+  color: var(--text);
+  box-shadow: 0 40px 100px -24px rgba(var(--black-rgb), .9), 0 0 0 1px rgba(var(--black-rgb), .4);
+  background: linear-gradient(180deg, rgba(var(--veil-strong-light-rgb), .97) 0%, rgba(var(--veil-strong-rgb), .98) 100%);
+}
+
+/* Marco dorado fino DENTRO del contenedor */
+.agegate .modal__content::before {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border: 1px solid rgba(var(--gold-ornament-rgb), .4);
+  border-radius: var(--radius-sm);
+  inset: 6px;
+}
+
+/* más aire entre logo y título */
+.agegate__logo {
+  width: 160px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* más aire después de los botones */
+.agegate__text--note {
+  font-size: var(--font-size-small, .875rem);
+  color: rgba(var(--text-rgb), .7);
+  margin-top: 1rem;
+  max-width: none;
+}
+
+/* ============================================================
+   5. WhatsApp flotante (celular)
+   ============================================================ */
+
+/* Botón flotante en celular: abajo a la derecha, al alcance del pulgar */
+.whatsapp {
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1030;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: 1.875rem; /* ícono 30px */
+  text-decoration: none;
+  box-shadow: 0 10px 24px -6px rgba(var(--black-rgb), .5);
+}
+
+.whatsapp:hover {
+  color: var(--on-gold);
+  background: var(--gold-hover);
+}
+
+/* ============================================================
+   6. Encabezado de página (hero)
+   ============================================================ */
+
+.page-hero {
+  background: var(--band);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.page-hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.7rem + 2vw, 3.25rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.page-hero__ornament {
+  width: 140px;
+  height: auto;
+  margin-top: .75rem;
+}
+
+/* Migas de pan: colores y tipografía */
+.breadcrumb {
+  font-size: var(--font-size-small);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.breadcrumb .breadcrumb__item {
+  color: rgba(var(--text-rgb), .65);
+}
+
+/* Hero con foto de fondo (Maltraña) */
+.page-hero--photo {
+  position: relative;
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.page-hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-hero--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(var(--veil-light-rgb), .86) 0%, rgba(var(--veil-rgb), .72) 100%); /* verde oscuro de marca; la foto apenas se asoma */
+}
+
+/* Primera sección compacta (Distribución, Maltraña): título más chico,
+   ornamento sin línea y menos espacio arriba y abajo */
+.page-hero--compact {
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.page-hero--compact .page-hero__title {
+  font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.625rem);
+}
+
+.page-hero--compact .page-hero__ornament {
+  width: 96px;
+  margin-top: .5rem;
+}
+
+/* Portadas con foto: todas miden lo mismo (de 120px en celular a 165px en escritorio)
+   y su contenido va centrado */
+.page-hero--photo {
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(120px, 12.9vw, 165px);
+  padding-block: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page-hero--photo .breadcrumb {
+  margin-bottom: .25rem;
+}
+
+/* ============================================================
+   7. Inicio: mosaico (bento) e ícono agave → flecha
+   ============================================================ */
+
+/* Celular: los recuadros uno debajo de otro */
+.bento {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "rai rai" "prod prod" "empresa empresa" "dist dist";
+}
+
+.tile--raicillas-maltrana {
+  grid-area: prod;
+  min-height: 260px;
+}
+
+.tile--empresa {
+  grid-area: empresa;
+  min-height: 200px;
+}
+
+.tile--raicilla {
+  grid-area: rai;
+  min-height: 200px;
+}
+
+.tile--distribucion {
+  grid-area: dist;
+  min-height: 200px;
+}
+
+@media (min-width: 768px) {
+  /* Tablet y escritorio, en orden de jerarquía de izquierda a derecha: Raicilla y
+         Raicillas Maltraña verticales; Maltraña y Distribución uno sobre otro */
+  .bento {
+    gap: 1rem;
+    grid-template-columns: .85fr 1.4fr 1fr; /* Raicillas Maltraña con más protagonismo */
+    grid-template-areas: "rai prod empresa" "rai prod dist";
+    grid-template-rows: repeat(2, clamp(210px, calc((100svh - var(--site-header-height) - 12rem) / 2), 300px));
+  }
+
+  .tile--raicillas-maltrana,
+  .tile--raicilla,
+  .tile--empresa,
+  .tile--distribucion {
+    min-height: 0;
+  }
+
+  /* Títulos de la fila de abajo a la misma altura: el texto siempre reserva dos renglones */
+  .tile__text {
+    line-height: 1.5;
+    min-height: 3em;
+  }
+}
+
+/* Recuadro */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+  background: var(--surface);
+  isolation: isolate;
+  box-shadow: var(--shadow-img);
+}
+
+.tile__media,
+.tile__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tile__media {
+  z-index: -2;
+}
+
+.tile__media img {
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+/* Degradado para que el texto se lea sobre la foto */
+.tile::after {
+  position: absolute;
+}
+
+.tile__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.tile__title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tile__title a:focus-visible {
+  outline: none;
+}
+
+.tile:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.tile__text {
+  margin: .375rem 0 0;
+  font-size: var(--font-size-small);
+  color: rgba(var(--text-rgb), .82);
+  max-width: 40ch;
+}
+
+/* Flecha arriba a la derecha */
+.tile__arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(var(--veil-strong-rgb), .55); /* verde oscuro difuminado */
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  font-size: 1rem;
+  transition: background-color .3s, color .3s, border-color .3s, transform .3s;
+}
+
+/* Raicillas Maltraña: su foto tiene fondo blanco, el círculo del ícono va más sólido */
+.tile--raicillas-maltrana .tile__arrow {
+  background: rgba(var(--veil-strong-rgb), .88);
+}
+
+@media (hover: hover) {
+  .tile:hover .tile__media img {
+    transform: scale(1.05);
+  }
+
+  .tile:hover .tile__arrow {
+    background: var(--gold);
+    color: var(--on-gold);
+    transform: rotate(-45deg);
+  }
+
+  .tile:hover .tile__agave {
+    opacity: 0;
+    transform: scale(.6);
+  }
+
+  .tile:hover .tile__arrow i {
+    opacity: 1;
+    transform: none;
+  }
+
+  .tile--empresa:hover .tile__media img {
+    transform: scale(1.26);
+  }
+
+  .tile:hover::after {
+    box-shadow: inset 0 0 0 100vmax rgba(var(--veil-light-rgb), .22);
+  }
+}
+
+/* Ícono del mosaico: agave en reposo → flecha al pasar el cursor */
+.tile__arrow > * {
+  position: absolute;
+  transition: opacity .3s, transform .3s;
+}
+
+.tile__agave {
+  font-size: 1.073rem;
+  line-height: 1;
+  color: var(--gold-ornament);
+}
+
+.tile__agave::before {
+  vertical-align: top;
+}
+
+.tile__arrow i {
+  opacity: 0;
+  transform: scale(.6);
+}
+
+/* Inicio: textura de agaves casi imperceptible bajo el verde */
+.home {
+  padding-block: var(--section-padding-y);
+  /* La foto de fondo sube hasta arriba de la página, por detrás del header:
+     la sección se jala hacia arriba lo que mide el header y le devuelve ese
+     espacio como relleno, así el mosaico queda donde estaba */
+  margin-top: calc(-1 * var(--site-header-height));
+  padding-top: calc(var(--section-padding-y) + var(--site-header-height));
+  background: var(--band);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Mosaico: texto abajo, con más aire en la parte inferior */
+.tile__body {
+  padding: 1.25rem 1.25rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .tile__body {
+    padding: 1.5rem 1.5rem 2.25rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Celular: sin íconos (no hay hover); solo texto y botones */
+  .tile__arrow {
+    display: none;
+  }
+
+  /* Mosaico en celular: los recuadros secundarios del mismo tamaño */
+  .tile--raicillas-maltrana,
+  .tile--empresa,
+  .tile--distribucion {
+    min-height: 240px;
+  }
+
+  /* Raicillas Maltraña, más alto: más protagonismo y se aprecian las botellas */
+  .tile--raicillas-maltrana {
+    min-height: 320px;
+  }
+
+  /* el primero (Raicilla), más alto */
+  .tile--raicilla {
+    min-height: 340px;
+  }
+
+  /* Celular: títulos y texto del mosaico más grandes */
+  .tile__title {
+    font-size: 1.875rem;
+  }
+
+  .tile__text {
+    font-size: 1rem;
+  }
+}
+
+/* Inicio, Maltraña: la foto crece hacia arriba para que el horno quede más alto y se vea mejor */
+.tile--empresa .tile__media img {
+  object-position: 50% 100%;
+  transform: scale(1.2);
+  transform-origin: 50% 100%;
+}
+
+/* Inicio: la foto de la sierra se ancla abajo (capas de árboles) y el velo
+   oscurece más la parte de arriba (cielo) */
+.home__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+/* Velo verde oscuro encima de la foto: se siente como fondo, no como imagen */
+.home__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(var(--veil-strong-dark-rgb), .95) 0%, rgba(var(--veil-strong-dark-rgb), .85) 40%, rgba(var(--veil-strong-dark-rgb), .9) 75%, rgba(var(--veil-strong-dark-rgb), .96) 100%);
+}
+
+/* Velo para leer los títulos, en el verde de la marca */
+.tile::after {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  /* degradado solo en la parte baja (detrás del texto); la foto se ve casi completa */
+  background: linear-gradient(to top, rgba(var(--shade-rgb), .72) 0%, rgba(var(--shade-rgb), .3) 28%, rgba(var(--shade-rgb), 0) 48%);
+  /* velo verde oscuro del brandbook (--band-deep) que aparece al pasar el cursor */
+  box-shadow: inset 0 0 0 100vmax rgba(var(--veil-light-rgb), 0);
+  transition: box-shadow .35s ease;
+}
+
+/* ============================================================
+   8. Bloques compartidos: texto + foto, cita y cierres
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .split .media {
+    max-height: 640px;
+  }
+
+  .split--wide-text .prose-block {
+    max-width: none;
+  }
+
+  .split--wide-text .media {
+    max-height: 300px;
+  }
+
+  .split--match > .prose-block {
+    padding-block: 1.5rem;
+    align-self: center;
+  }
+
+  .split .prose-block {
+    max-width: none;
+  }
+
+  /* Bloque de texto angosto (Ruta: "Descubre la Ruta de la Raicilla") */
+  .split .prose-block--narrow {
+    max-width: 26rem;
+  }
+
+  /* Foto con más peso que el texto (Ruta, 1ª sección): texto angosto y foto más alta */
+  .split.split--media-wide {
+    grid-template-columns: .8fr 1.25fr;
+  }
+
+  .split--short.split--media-wide .media {
+    aspect-ratio: 10 / 9;
+    max-height: none;
+  }
+
+  /* Foto más pequeña que el texto, a la izquierda (Catas, sección clara) */
+  .split.split--reverse.split--media-small {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .split--short.split--media-small .media {
+    aspect-ratio: 7 / 5;
+    max-height: 420px;
+  }
+
+  /* Raicilla, "¿Qué es?": alto máximo de la foto y encuadre en la parte de abajo */
+  .split--short > .media {
+    min-height: 0;
+  }
+
+  .split--wide-text > .media {
+    min-height: 440px;
+  }
+
+  .split--reverse > :first-child {
+    order: 2;
+  }
+
+  /* Contacto: columna de datos ancha (la dirección cabe en una línea) */
+  .split.split--map {
+    grid-template-columns: 1fr 1.25fr;
+  }
+
+  /* Catas, 2ª sección: texto un poco más ancho, foto más angosta */
+  .split.split--media-wide.split--balanced {
+    grid-template-columns: 1fr 1.05fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Foto primero en celular, a todo lo ancho (Maltraña) */
+  .split--photo-first > .media {
+    order: -1;
+    margin-inline: calc(var(--gutter-x) * -.5);
+    margin-top: calc(var(--section-padding-y) * -1);
+    border-radius: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .split--short > .prose-block {
+    display: contents;
+  }
+
+  .split--short > .media {
+    order: 2;
+    margin-block: .5rem 1.5rem;
+  }
+
+  .split--short > .prose-block > :last-child {
+    order: 3;
+  }
+
+  .split--strip > .prose-block {
+    display: contents;
+  }
+
+  .split--strip > .prose-block > .h2,
+  .split--strip > .prose-block > .subtitle {
+    order: -2;
+  }
+
+  .split--strip > .media {
+    order: -1;
+    aspect-ratio: 16 / 7;
+    margin: 0 calc(var(--gutter-x) * -.5) 1.5rem;
+    border-radius: 0;
+  }
+
+  /* Origen del nombre: empieza con la foto, un poco más baja */
+  .split--photo-short > .media {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Raicilla, "¿Qué es la raicilla?": foto más alta en celular */
+  .split--short.split--media-tall-mobile .media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .split--stack-short > .prose-block {
+    display: contents;
+  }
+
+  .split--stack-short .textlinks {
+    margin-top: 1rem;
+  }
+
+  .split--stack-short > .media {
+    order: 2;
+    margin-block: .5rem 1.5rem;
+    aspect-ratio: 16 / 11;
+  }
+
+  .split--stack-short > .prose-block > :last-child {
+    order: 3;
+  }
+}
+
+/* Foto horizontal y baja junto al texto (Raicilla, 2ª sección) */
+.split--short .media {
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 768px) {
+  .split--short .media {
+    aspect-ratio: 16 / 11;
+    max-height: 360px;
+  }
+}
+
+.split--wide-text .media {
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 768px) {
+  .split--match > .media {
+    aspect-ratio: auto;
+    height: 100%;
+    max-height: none;
+  }
+}
+
+/* Raicilla, "¿Qué es la raicilla?": foto recortada, mostrando la parte de abajo
+       (naranjas, gusano y copita) */
+.split--short > .media img {
+  object-position: 50% 82%;
+}
+
+@media (max-width: 767.98px) {
+  /* celular: la copa al centro */
+  .split--short > .media img {
+    object-position: 50% 66%;
+  }
+}
+
+@media (min-width: 768px) {
+  .split--short > .media {
+    max-height: 560px;
+  }
+
+  .split--short > .media img {
+    object-position: 50% 90%;
+  }
+}
+
+@media (hover: hover) {
+  .experience-card:hover .tile__arrow {
+    background: var(--gold);
+    color: var(--on-gold);
+    transform: rotate(-45deg);
+  }
+
+  .experience-card:hover .tile__agave {
+    opacity: 0;
+    transform: scale(.6);
+  }
+
+  .experience-card:hover .tile__arrow i {
+    opacity: 1;
+    transform: none;
+  }
+
+  .experience-card:hover .experience-card__media img {
+    transform: scale(1.05);
+  }
+
+  .experience-card--ruta-de-la-raicilla:hover .experience-card__media img {
+    transform: scale(1.36);
+  }
+}
+
+/* Texto + foto */
+.split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.closing {
+  max-width: 60ch;
+  margin: 3rem auto 0;
+}
+
+.closing__ornament {
+  width: 140px;
+  height: auto;
+  margin-top: 1rem;
+}
+
+@media (max-width: 767.98px) {
+  /* Raicilla (celular): párrafo 1 y 2 → foto → párrafo 3 */
+  .split--short {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+
+.experience-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: calc(var(--section-padding-y) * 1.5);
+}
+
+.experience-cta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.experience-cta__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.experience-cta__head {
+  text-align: left;
+}
+
+.experience-cta__head .h2 {
+  margin-bottom: 0;
+}
+
+.experience-cta__cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 768px) {
+  .experience-cta__cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.experience-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  aspect-ratio: 16 / 9;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-img);
+  box-shadow: var(--shadow-img);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.experience-card__media,
+.experience-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.experience-card__media {
+  z-index: -2;
+}
+
+.experience-card__media img {
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.experience-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(var(--veil-dark-rgb), .85) 0%, rgba(var(--veil-dark-rgb), .1) 65%);
+}
+
+.experience-card__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem);
+  line-height: 1.1;
+}
+
+/* El ícono usa .tile__arrow (agave → flecha); aquí solo deja de ser absoluto */
+.experience-card__arrow {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  flex: none;
+}
+
+.experience-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  /* Maltraña, Nuestra historia: la foto acompaña el alto del texto y un poco más */
+  .split--match {
+    align-items: stretch;
+  }
+}
+
+/* Cita en dorado (Maltraña "Origen del nombre", cierre de Raicilla) */
+.pullquote {
+  margin: 2rem 0 0 !important;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.375rem, 1.15rem + .9vw, 1.875rem);
+  line-height: 1.3 !important;
+  color: var(--gold);
+}
+
+.closing .pullquote {
+  margin-top: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .split {
+    gap: clamp(2rem, 5vw, 5rem);
+    grid-template-columns: 1.45fr .85fr;
+  }
+}
+
+/* Cita con firma abajo */
+blockquote.pullquote p {
+  margin: 0;
+  line-height: 1.22;
+}
+
+.pullquote__name {
+  margin-top: .875rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 500;
+  font-size: .875rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+@media (min-width: 768px) {
+  /* Secciones texto + foto: la foto a la izquierda usa la columna angosta */
+  .split--reverse {
+    grid-template-columns: .85fr 1.45fr;
+  }
+
+  /* Raicilla y Distribución: foto más grande, un poco más alta que el texto */
+  .split--short,
+  .split--wide-text {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Maltraña (celular) */
+  /* Nuestra historia: título, subtítulo, franja de foto y después el texto */
+  .split--strip {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+
+/* Cierre de Experiencias: foto más oscura, casi abstracta */
+.experience-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(var(--veil-dark-rgb), .9) 0%, rgba(var(--veil-dark-rgb), .96) 100%);
+}
+
+/* Raicilla: cita en dos renglones */
+.closing:has(.pullquote--center) {
+  max-width: none;
+}
+
+/* Raicilla */
+.pullquote--center {
+  margin-inline: auto !important;
+  text-align: center;
+  max-width: 68rem;
+}
+
+/* firma y ornamento juntos, con más aire respecto a la frase */
+.pullquote--center .pullquote__name {
+  margin-top: 1.75rem;
+}
+
+.pullquote--center + .closing__ornament {
+  margin-top: 0;
+}
+
+@media (min-width: 992px) {
+  .pullquote--center p {
+    font-size: 1.75rem;
+  }
+
+  /* Ruta, 1ª sección: foto más pequeña; el título en dos renglones fijos en pantallas grandes */
+  .split.split--media-wide.split--ruta {
+    grid-template-columns: 1fr 1.08fr; /* punto medio entre la foto grande y la chica */
+  }
+
+  .split--ruta.split--short .media {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 768px) {
+  /* foto del barril más grande */
+  .split--wide-text {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+/* Tarjeta "Ruta de la Raicilla" (cierre de Experiencias): foto acercada
+   hacia la camioneta (crece hacia la esquina superior izquierda) */
+.experience-card--ruta-de-la-raicilla .experience-card__media img {
+  transform: scale(1.3);
+  transform-origin: 85% 90%;
+}
+
+@media (max-width: 767.98px) {
+  .split--media-tall-mobile .media img {
+    object-position: 50% 100%;
+  }
+
+  /* Ruta, "Descubre…": mismo orden que la 2ª sección (título, texto, foto, enlaces) */
+  .split--stack-short {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+
+/* ============================================================
+   9. Raicillas Maltraña: ficha de producto
+   ============================================================ */
+
+.product {
+  --text-color: var(--text);
+  --text-color-80: rgba(var(--text-rgb), .8);
+  --text-color-60: rgba(var(--text-rgb), .62);
+  --text-color-20: rgba(var(--text-rgb), .2);
+  --tagline: var(--gold);
+  --accent: var(--gold);
+  --chevron: var(--chevron-gold);
+  color: var(--text-color);
+  background: var(--band);
+  padding-block: var(--section-padding-y);
+}
+
+/* Sección clara (crema) */
+.product--cream {
+  --text-color: var(--ink);
+  --text-color-80: rgba(var(--ink-rgb), .8);
+  --text-color-60: rgba(var(--ink-rgb), .68);
+  --text-color-20: rgba(var(--ink-rgb), .18);
+  --tagline: var(--gold-ink);
+  --accent: var(--amber-ink); /* acento ámbar: Extra Añeja */
+  --chevron: var(--chevron-gold-ink);
+  background: var(--cream);
+}
+
+/* Grid: una columna que ocupa dos filas,
+   así que aquí usamos CSS Grid con áreas con nombre.
+   Celular: título → foto → información */
+.product__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "media" "body";
+  row-gap: var(--space-normal);
+}
+
+.product__head {
+  grid-area: head;
+  text-align: center;
+}
+
+.product__media-wrap {
+  grid-area: media;
+}
+
+.product__body {
+  grid-area: body;
+}
+
+/* Encabezado */
+.product__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--font-size-display);
+  line-height: 1.15;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.product__tagline {
+  margin: var(--space-tight) 0 0; /* REGLA: pegado al título */
+  color: var(--tagline);
+  font-weight: 600;
+  font-size: var(--font-size-small);
+  letter-spacing: .06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Imagen */
+.product__media {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+  box-shadow: var(--shadow-img);
+}
+
+.product--cream .product__media {
+  box-shadow: var(--shadow-img-cream);
+}
+
+/* --zoom lo actualiza main.js al hacer scroll (1 → 1.08 máximo) */
+.product__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(var(--zoom, 1));
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .product__media {
+    position: sticky; /* se queda fija debajo del header */
+    top: calc(var(--site-header-height) + 1.5rem);
+    aspect-ratio: 523 / 828; /* proporción de Figma */
+    max-height: min(calc(100svh - var(--site-header-height) - 9rem), 640px); /* alto máximo */
+  }
+
+  .tabs .accordion__collapse {
+    display: block !important;
+    height: auto !important;
+  }
+
+  .tabs .accordion__item {
+    border: 0;
+  }
+
+  .tabs .tabs__panels {
+    display: grid;
+  }
+
+  .tabs .tabs__panels > .tabs__panel {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .tabs .tabs__panels > .tabs__panel.active {
+    visibility: visible;
+  }
+
+  /* Raicillas Maltraña: ambos productos al ancho máximo; la foto toma su ancho
+           natural y el texto se queda con el resto */
+  .product__grid {
+    grid-template-areas: "head media" "body media";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    row-gap: var(--space-normal);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 404px);
+  }
+
+  .product--reverse .product__grid {
+    grid-template-areas: "media head" "media body";
+    grid-template-columns: minmax(0, 404px) minmax(0, 1fr);
+  }
+}
+
+/* Intro: línea de ~62 caracteres para lectura cómoda */
+.product__intro {
+  max-width: 84ch;
+  margin-inline: auto;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.product__intro p {
+  margin: 0 0 .85em;
+}
+
+/* REGLA: pills a distancia normal del párrafo; ornamento despegado (amplio)
+   arriba y abajo; pestañas a la misma distancia amplia del ornamento */
+.pills {
+  margin: var(--space-normal) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product__divider {
+  margin-block: var(--space-loose);
+}
+
+.product__intro p:last-child {
+  margin-bottom: 0;
+}
+
+/* Pills */
+.pill {
+  display: inline-block;
+  padding: .1875rem .75rem;
+  border: 1px solid var(--text-color-80);
+  border-radius: 6px;
+  color: var(--text-color-80);
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+  letter-spacing: .02em;
+}
+
+.tabs .tabs__tab.active {
+  border-bottom-color: var(--accent);
+}
+
+/* Línea vertical fina entre pestañas: indica que hay más opciones a los lados */
+.tabs .tabs__list {
+  border-bottom: 1px solid var(--text-color-20);
+  --tab-gap: 2rem;
+}
+
+.tabs .tabs__tab {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--font-size-subhead);
+  white-space: nowrap;
+  margin-bottom: -1px;
+  padding-block: .625rem;
+  position: relative;
+}
+
+.tabs .tabs__tab + .tabs__tab::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--tab-gap) / -2);
+  top: 50%;
+  width: 1px;
+  height: 1.1em;
+  background: var(--text-color-20);
+  transform: translateY(-50%);
+}
+
+
+.tabs .accordion__button {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--font-size-subhead);
+}
+
+
+.tabs .accordion__body {
+  padding-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .tabs .accordion__body {
+    padding: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Celular: pills un poco más compactas para que quepan en un renglón */
+  .pill {
+    padding-inline: .5rem;
+  }
+
+  /* en escritorio ya es sticky */
+  .product__media {
+    position: relative;
+  }
+
+  /* Raicillas Maltraña: foto de producto más alta y completa en celular */
+  .product__media {
+    aspect-ratio: 2 / 3;
+    width: 88%;
+    margin-inline: auto;
+  }
+
+  .product__media img {
+    transform: none;
+    object-position: 50% 50%;
+  }
+}
+
+.product__alt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+
+.product__media[data-show="250"] .product__alt[data-size="250"],
+.product__media[data-show="50"] .product__alt[data-size="50"] {
+  opacity: 1;
+}
+
+.pill--size {
+  cursor: default;
+  transition: border-color .2s, color .2s;
+}
+
+.pill--size:hover,
+.pill--size:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold);
+  outline: none;
+}
+
+/* Pastillas de tamaño como botones */
+button.pill {
+  background: transparent;
+  font-family: inherit;
+}
+
+.pill--size[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.product--cream .pill--size[aria-pressed="true"] {
+  border-color: var(--gold-ink);
+  color: var(--gold-ink);
+}
+
+@media (min-width: 768px) {
+  .product__intro {
+    max-width: 96ch;
+  }
+}
+
+/* Raicillas Maltraña, 1er producto: degradado ligero (como Contacto) */
+.product.product--depth {
+  background:
+    linear-gradient(180deg,
+      rgba(var(--veil-rgb), .6) 0%,
+      rgba(var(--veil-rgb), .38) 55%,
+      rgba(var(--veil-rgb), 0) 100%),
+    var(--band);
+}
+
+/* ============================================================
+   10. Raicilla: proceso contado como relato
+   ============================================================ */
+
+@media (min-width: 992px) {
+  .story + .closing {
+    margin-top: 5rem;
+  }
+
+  .story__photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .6s ease;
+  }
+
+  .story__photo.is-active {
+    opacity: 1;
+  }
+
+  .story__step {
+    opacity: .35;
+  }
+
+  .story__step.is-active {
+    opacity: 1;
+  }
+
+  .story__step .story__media {
+    display: none;
+  }
+
+  .story__text strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .story__step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity .5s ease;
+    min-height: 0;
+    padding-block: 4.5rem; /* más separación: cada foto se queda más tiempo al bajar */
+  }
+
+  /* Raicilla: relato más compacto */
+  .story {
+    display: grid;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* El título va en la columna del texto y se queda arriba al bajar */
+  /* Empieza a la misma altura que la foto (y se queda fijo a la misma altura que ella) */
+  .story__title {
+    position: sticky;
+    top: calc(var(--site-header-height) + 2rem);
+    z-index: 2;
+    margin: 0;
+    padding: 0 0 2.5rem;
+    background: var(--section-alt-bg, var(--band));
+  }
+
+  /* tapa la franja entre el header y el título fijo */
+  .story__title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: calc(2rem + 1px);
+    background: inherit;
+  }
+
+  .story__title.is-faded {
+    opacity: 0;
+  }
+}
+
+.story {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.story__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.story__media {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+  box-shadow: var(--shadow-img);
+}
+
+.story__media img,
+.story__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story__mark {
+  display: block;
+  width: 22px;
+  height: 18.93px;
+  margin: 1.25rem 0 .625rem;
+  font-size: 1.17rem;
+  line-height: 18.93px;
+  color: var(--gold-ornament);
+}
+
+.story__mark::before {
+  vertical-align: top;
+}
+
+.story__text {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: rgba(var(--text-rgb), .9);
+}
+
+.story__stage {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .story__steps {
+    gap: 0;
+  }
+
+  .story__text {
+    font-family: var(--font-display);
+    line-height: 1.4;
+    font-size: clamp(1.25rem, 1rem + .6vw, 1.5rem);
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* Celular: todo centrado y cada momento separado por un filete dorado */
+  .story,
+  .story__step {
+    text-align: center;
+  }
+
+  .story__mark {
+    margin-inline: auto;
+  }
+
+  .story__steps {
+    gap: 0;
+  }
+
+  .story__step:first-child {
+    padding-top: 0;
+  }
+
+  .story__step {
+    padding-block: 2.25rem;
+    position: relative;
+  }
+
+  .story__step + .story__step::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: rgba(var(--gold-ornament-rgb), .55);
+  }
+
+  .story__title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .story__stage {
+    display: block;
+    position: sticky;
+    top: calc(var(--site-header-height) + 2rem);
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-img);
+    box-shadow: var(--shadow-img);
+    aspect-ratio: 5 / 4;
+    max-height: 520px;
+  }
+
+  .story__steps {
+    padding-block: 2rem 4rem;
+    padding-top: .5rem;
+  }
+}
+
+/* Proceso: la primera foto muestra la parte de abajo (el agave) */
+.story__photo:first-child img,
+.story__step:first-child .story__media img {
+  object-position: 50% 88%;
+}
+
+/* Raicilla, "Nuestro proceso": el título se desvanece en el último momento */
+.story__title {
+  transition: opacity .4s ease;
+}
+
+/* ============================================================
+   11. Distribución: pilares
+   ============================================================ */
+
+/* Distribución: pilares con foto */
+.pillars__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.pillar__media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+  box-shadow: var(--shadow-img);
+  margin-bottom: 1.25rem;
+}
+
+.pillar__media img,
+.pillars__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pillar__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  pointer-events: none; /* en celular no es interactivo */
+}
+
+.pillar__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 1.2rem + .8vw, 1.875rem);
+  line-height: 1.15;
+}
+
+.pillar__list {
+  margin: .875rem 0 0;
+}
+
+.pillars__stage {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .pillars__list {
+    gap: 0;
+  }
+
+  .pillar {
+    border-bottom: 1px solid rgba(var(--text-rgb), .1);
+  }
+
+  .pillar:first-child {
+    border-top: 1px solid rgba(var(--text-rgb), .1);
+  }
+
+  .pillar__media {
+    display: none;
+  }
+
+  .pillar__title {
+    color: rgba(var(--text-rgb), .6);
+    transition: color .25s;
+  }
+
+  .pillar.is-active .pillar__title,
+  .pillar__head:hover .pillar__title {
+    color: var(--text);
+  }
+
+  /* Lista que se abre en el pilar activo */
+  .pillar__list {
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .4s ease, opacity .3s ease, padding .3s ease;
+  }
+
+  .pillar.is-active .pillar__list {
+    max-height: 32rem;
+    opacity: 1;
+    padding-bottom: 1.5rem;
+  }
+
+  /* Foto grande que cambia según el pilar */
+  .pillars__stage {
+    display: block;
+    position: sticky;
+    top: calc(var(--site-header-height) + 2rem);
+    aspect-ratio: 4 / 5;
+    max-height: 560px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-img);
+    box-shadow: var(--shadow-img);
+  }
+
+  .pillars__photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .45s ease;
+  }
+
+  .pillars__photo.is-active {
+    opacity: 1;
+  }
+
+  .pillar__head {
+    pointer-events: auto;
+    cursor: pointer;
+    padding-block: 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pillar.is-active .pillar__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+/* Distribución, pilares: flecha como en el acordeón de Raicillas Maltraña */
+.pillar__chevron {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .pillar__chevron {
+    display: block;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--chevron-gold) center / contain no-repeat;
+    transition: transform .3s ease;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* Distribución (celular): pilares separados por filete dorado */
+  .pillars__list {
+    gap: 0;
+  }
+
+  .pillar {
+    padding-block: 2rem;
+  }
+
+  .pillar:first-child {
+    padding-top: 0;
+  }
+
+  .pillar + .pillar {
+    border-top: 0;
+    position: relative;
+  }
+
+  .pillar + .pillar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: rgba(var(--gold-ornament-rgb), .55);
+  }
+}
+
+/* Pilar "Calidad desde el origen": la persona más al centro */
+.pillars__photo[data-pilar="0"] img,
+.pillar[data-pilar="0"] .pillar__media img {
+  object-position: 0% 50%;
+}
+
+/* ============================================================
+   12. Maltraña: marcas
+   ============================================================ */
+
+/* Portafolio de marcas */
+.brands {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 992px) {
+  .brands {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.brand {
+  position: relative;
+}
+
+.brand__media {
+  aspect-ratio: 3 / 4;
+}
+
+.brand__name {
+  margin: .75rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.brand__name a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand:hover .brand__name a {
+  color: var(--gold);
+}
+
+/* Marcas con enlace (Raicilla Maltraña, La Bella Cristina): pequeño zoom al pasar el cursor */
+.brand__media img {
+  transition: transform .5s ease;
+}
+
+@media (hover: hover) {
+  .brand:has(.brand__name a):hover .brand__media img {
+    transform: scale(1.06);
+  }
+}
+
+/* ============================================================
+   13. Coctelería: carta
+   ============================================================ */
+
+.cocktail__media .photo-placeholder::before {
+  top: .375rem;
+  left: .375rem;
+  font-size: .625rem;
+  padding: .125rem .25rem;
+  max-width: calc(100% - .75rem);
+}
+
+.carta .photo-placeholder {
+  background: var(--cream-deep);
+}
+
+.carta .photo-placeholder::before {
+  background: rgba(var(--green-ink-rgb), .08);
+  color: rgba(var(--green-ink-rgb), .6);
+}
+
+.cocktails {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .cocktails {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .carta__ornament {
+    display: none;
+  }
+
+  /* Escritorio: la categoría elegida con un recuadro dorado detrás y letra clara */
+  .carta .category-nav__link {
+    padding-inline: 0;
+  }
+
+  .carta .category-nav__link::after {
+    display: none;
+  }
+
+  .carta .category-nav__link.active .category-nav__name {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* Coctelería (escritorio): recuadro de la categoría elegida, más amplio */
+  .carta .category-nav__name {
+    border-radius: 999px; /* botón tipo píldora */
+    border: 1px solid transparent; /* sin contorno; el borde transparente evita que el botón cambie de tamaño */
+    transition: background-color .25s, color .25s, border-color .25s;
+    padding: .5rem 1.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cocktails {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cocktail__place {
+  color: var(--gold);
+}
+
+.cocktail__recipe {
+  color: rgba(var(--text-rgb), .85);
+}
+
+/* La foto llega a los bordes de la tarjeta (arriba, abajo e izquierda) */
+.cocktail__media {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-img);
+}
+
+.cocktail__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-nav__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 .75rem;
+  margin: 0;
+  padding: .25rem 0;
+  list-style: none;
+}
+
+.category-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .625rem .25rem .875rem;
+  text-align: center;
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(var(--text-rgb), .6);
+  transition: color .25s;
+}
+
+.category-nav__name {
+  text-wrap: balance;
+}
+
+.category-nav__link > span {
+  display: inline;
+}
+
+.category-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: .375rem;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width .3s ease;
+}
+
+.category-nav__link:hover {
+  color: var(--text);
+}
+
+.category-nav__link.active {
+  color: var(--text);
+}
+
+.category-nav__link.active::after {
+  width: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .category-nav__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: .375rem 0;
+  }
+
+  .category-nav__link {
+    font-size: 1rem;
+    min-height: 56px;
+  }
+}
+
+.category-menu {
+  padding-top: calc(var(--section-padding-y) * .75);
+}
+
+.category-group {
+  /* el header ya lo descuenta scroll-padding-top (html); aquí solo la barra de categorías y aire */
+  scroll-margin-top: calc(var(--category-nav-height, 100px) + 1.5rem);
+}
+
+.category-group + .category-group {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.category-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: .625rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+}
+
+/* Coctelería: barra de categorías un tono más clara que el header */
+.category-nav {
+  position: sticky;
+  top: var(--site-header-height, 64px);
+  z-index: 1010;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(var(--text-rgb), .06);
+  background: rgba(var(--band-rgb), .94);
+  border-bottom-color: rgba(var(--text-rgb), .08);
+}
+
+/* Divisor fino entre categorías, como las pestañas de Raicillas Maltraña */
+.category-nav__list > li {
+  position: relative;
+}
+
+.category-nav__list > li:nth-child(even)::before,
+.category-nav__list > li + li::before {
+  content: none;
+}
+
+.category-nav__list > li:nth-child(even)::before {
+  content: "";
+  position: absolute;
+  left: -.375rem;
+  top: 50%;
+  width: 1px;
+  height: 1.5rem;
+  transform: translateY(-50%);
+  background: rgba(var(--text-rgb), .25);
+}
+
+@media (min-width: 768px) {
+  .category-nav__list > li + li::before {
+    content: "";
+    position: absolute;
+    left: -.375rem;
+    top: 50%;
+    width: 1px;
+    height: 1.5rem;
+    transform: translateY(-50%);
+    background: rgba(var(--text-rgb), .25);
+  }
+}
+
+.carta {
+  background: var(--cream);
+  color: var(--green-ink);
+}
+
+.carta .category-nav {
+  background: rgba(var(--cream-deep-veil-rgb), .96);
+  border-bottom-color: rgba(var(--green-ink-rgb), .1);
+}
+
+.carta .category-nav__link {
+  color: rgba(var(--green-ink-rgb), .6);
+}
+
+.carta .category-nav__link:hover,
+.carta .category-nav__link.active {
+  color: var(--green-ink);
+}
+
+.carta .category-nav__link::after {
+  background: var(--gold-ink);
+}
+
+.carta .category-nav__list > li::before {
+  background: rgba(var(--green-ink-rgb), .2) !important;
+}
+
+.carta .category-menu {
+  background: transparent;
+}
+
+.carta .cocktail__name {
+  color: var(--green-ink);
+}
+
+.carta .cocktail__place {
+  color: var(--gold-ink);
+}
+
+.carta .cocktail__recipe {
+  color: rgba(var(--green-ink-rgb), .82);
+}
+
+@media (max-width: 767.98px) {
+  .category-nav__list {
+    gap: .375rem;
+    padding: 0;
+  }
+
+  .category-nav__list > li::before {
+    content: none !important;
+  }
+
+  .carta .category-nav__link::after {
+    display: none;
+  }
+
+  /* Coctelería */
+  /* Celular: cuadrícula de 4 colores sólidos, sin espacios, cruz dorada */
+  .carta .category-nav {
+    padding-block: .5rem;
+    padding: 0;
+  }
+
+  .carta .category-nav .container-xxl {
+    padding-inline: 0;
+  }
+
+  .carta .category-nav__list {
+    gap: 0;
+  }
+
+  .carta .category-nav__link {
+    background: var(--band);
+    color: rgba(var(--text-rgb), .92);
+    padding: .5rem .625rem;
+    transition: background-color .25s, color .25s;
+    border-radius: 0;
+    min-height: 60px;
+  }
+
+  .carta .category-nav__link.active {
+    background: var(--gold);
+    color: var(--on-gold);
+  }
+
+  /* Títulos de categoría centrados y más aire al terminar cada una */
+  .carta .category-group__title {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .carta .category-group + .category-group {
+    margin-top: 3.5rem;
+  }
+
+  .carta__ornament {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 3rem auto 1.5rem;
+  }
+
+  /* Coctelería (celular): cruz divisoria tenue */
+  .carta .category-nav__list > li:nth-child(odd) .category-nav__link {
+    border-right: 1px solid var(--gold);
+    border-right-color: rgba(var(--gold-rgb), .4);
+  }
+
+  .carta .category-nav__list > li:nth-child(-n+2) .category-nav__link {
+    border-bottom: 1px solid var(--gold);
+    border-bottom-color: rgba(var(--gold-rgb), .4);
+  }
+}
+
+/* Tarjetas de cóctel: más ancho para el texto, interlineado más chico, lugar 13 px */
+.cocktail {
+  background: rgba(var(--text-rgb), .04);
+  box-shadow: var(--shadow-img);
+  overflow: hidden;
+  border-radius: var(--radius);
+  display: grid;
+  align-items: stretch;
+  padding: .5rem;
+  grid-template-columns: 104px 1fr;
+}
+
+@media (min-width: 1200px) {
+  .cocktail {
+    grid-template-columns: 112px 1fr;
+  }
+}
+
+.cocktail__body {
+  padding: .625rem .75rem .75rem 1rem;
+}
+
+.cocktail__place {
+  margin: .125rem 0 1rem; /* pegado al título, separado de la receta */
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: .8125rem;
+}
+
+.cocktail__recipe {
+  margin: 0;
+  line-height: 1.32;
+}
+
+@media (min-width: 768px) {
+  .carta .category-nav__link.active {
+    color: var(--cream-light);
+  }
+}
+
+/* Escritorio con mouse: al pasar el cursor, la categoría se ve como el botón elegido */
+@media (min-width: 768px) and (hover: hover) {
+  .carta .category-nav__link:hover {
+    color: var(--cream-light);
+  }
+
+  .carta .category-nav__link:hover .category-nav__name {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+}
+
+.carta .category-group__title {
+  color: var(--green-ink);
+}
+
+/* Tarjetas translúcidas, casi del color del fondo */
+.carta .cocktail {
+  background: rgba(var(--text-rgb), .38);
+  box-shadow: 0 8px 24px -18px rgba(var(--green-ink-rgb), .35);
+}
+
+/* Lugar e ícono en el dorado de la marca */
+.carta .cocktail__place,
+.carta .cocktail__place i {
+  color: var(--gold);
+}
+
+/* Nombre del lugar en negritas */
+.carta .cocktail__place {
+  font-weight: 700;
+}
+
+/* Coctelería: nombres de cóctel tal como están escritos */
+.cocktail__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+/* ============================================================
+   14. Contacto
+   ============================================================ */
+
+/* Contacto */
+.contact {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
+
+.contact dt {
+  /* formato de los subtítulos de producto (.product__tagline), en negritas y en blanco
+     para distinguirlos de los enlaces (dorados) */
+  color: var(--text);
+  font-weight: 700;
+  font-size: var(--font-size-small);
+  letter-spacing: .06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.contact dd {
+  margin: .125rem 0 0;
+}
+
+.contact a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.map {
+  display: block;
+}
+
+.map__media {
+  aspect-ratio: 4 / 3;
+}
+
+/* Contacto: mapa centrado en el marcador */
+.map__media img {
+  object-position: 50% 50%;
+}
+
+/* ============================================================
+   15. Espaciado general de secciones (celular)
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+  /* Celular: más aire al final de cada sección */
+  .section,
+  .home,
+  .product {
+    padding-bottom: calc(var(--section-padding-y) + 1.5rem);
+  }
+
+  /* Estas reglas van al final a propósito: corrigen reglas generales
+     que están antes en el archivo (en CSS gana la que va más abajo). */
+
+  /* Ruta, sección con foto de fondo: más baja en celular, como divisoria */
+  .section--tall {
+    min-height: 0;
+    padding-block: 3rem;
+  }
+
+  /* Ruta: enlaces en mayúsculas en una sola línea */
+  .textlink {
+    font-size: .75rem;
+    letter-spacing: .04em;
+  }
+}
+
+/* Foto encuadrada más arriba (Catas: se ve la tapa de la botella con aire).
+   Va al final a propósito: corrige el encuadre general de .media img. */
+.media--top img {
+  object-position: 50% 20%;
+}

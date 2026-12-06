@@ -1,129 +1,94 @@
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark" data-theme="dark">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Coctelería</title>
-<meta name="description" content="[COPY PENDIENTE: meta descripción]">
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
 
-<!-- Orden de carga: Bootstrap → íconos → fuentes → tokens → estilos propios -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-<!-- Favicon: "M" simple en la pestaña; monograma completo en iPhone/Android -->
+<!-- Favicon: "M" simple en la pestaña; monograma completo en iPhone -->
 <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-<link rel="manifest" href="assets/favicon/site.webmanifest">
+<!-- <link rel="manifest" href="assets/favicon/site.webmanifest"> -->
 <meta name="theme-color" content="#1D2520">
-<link href="tokens.css" rel="stylesheet">
+<link href="css/tokens.css" rel="stylesheet">
 <!-- Si no hay cookie de mayoría de edad, la página arranca desenfocada (evita un destello) -->
-<script>if(!document.cookie.split('; ').includes('mlt_mayor_edad=1'))document.documentElement.classList.add('mlt-gated');</script>
-<link href="style.css" rel="stylesheet">
+<script>if(!document.cookie.split('; ').includes('mayor_edad=1'))document.documentElement.classList.add('gated');</script>
+<link href="css/style.css" rel="stylesheet">
 </head>
 <body>
 
 <!-- ============================================================
      AGE GATE (va en todas las páginas)
-     Modal de Bootstrap con fondo estático: no se cierra con clic
-     afuera ni con Esc. La lógica está en age-gate.js.
-     TEXTOS: de Maika; la línea del paso "menor" es propuesta, por aprobar.
+     Ventana modal propia: no se cierra con clic afuera ni con Esc.
+     La lógica está en age-gate.js.
      ============================================================ -->
-<div class="modal fade mlt-agegate" id="mlt-agegate" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="mlt-agegate-title" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <img class="mlt-agegate__logo" src="assets/svg/logo-oficial.svg" alt="Maltraña Raicilla" width="300" height="280">
+<div class="modal agegate" id="agegate" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="agegate-title" aria-hidden="true">
+  <div class="modal__dialog">
+    <div class="modal__content">
+      <img class="agegate__logo" src="assets/svg/logo-oficial.svg" alt="Maltraña Raicilla" width="300" height="280">
 
-      <div class="mlt-agegate__step" data-agegate-step="ask">
-        <h2 class="mlt-agegate__title" id="mlt-agegate-title">¿Eres mayor de edad?</h2>
-        <div class="mlt-agegate__actions d-flex flex-column flex-sm-row justify-content-center gap-2 gap-sm-3 w-100">
-          <button class="btn mlt-btn mlt-btn--outline" type="button" data-agegate="yes">Sí, soy mayor de edad</button>
-          <button class="btn mlt-btn mlt-btn--outline" type="button" data-agegate="no">No, soy menor de edad</button>
+      <div class="agegate__step" data-agegate-step="ask">
+        <h2 class="agegate__title" id="agegate-title">¿Eres mayor de edad?</h2>
+        <div class="agegate__actions d-flex flex-column flex-sm-row justify-content-center gap-2 gap-sm-3 w-100">
+          <button class="btn btn--outline" type="button" data-agegate="yes">Sí, soy mayor de edad</button>
+          <button class="btn btn--outline" type="button" data-agegate="no">No, soy menor de edad</button>
         </div>
-        <p class="mlt-agegate__text mlt-agegate__text--note"><span>El consumo de bebidas alcohólicas es exclusivo para adultos.</span> <span>Disfruta con responsabilidad.</span></p>
+        <p class="agegate__text agegate__text--note"><span>El consumo de bebidas alcohólicas es exclusivo para adultos.</span> <span>Disfruta con responsabilidad.</span></p>
       </div>
 
-      <div class="mlt-agegate__step" data-agegate-step="minor" hidden>
-        <h2 class="mlt-agegate__title" tabindex="-1">Lo sentimos, debes ser mayor de edad para acceder al sitio.</h2>
-        <!-- Leyenda basada en la Ley General de Salud (art. 185 Bis): por aprobar -->
-        <p class="mlt-agegate__text">El consumo de bebidas alcohólicas en cualquier cantidad por menores de edad es nocivo para la salud.</p>
-        <a class="btn mlt-btn" href="https://alcoholinformate.org.mx/cero-consumo-de-alcohol-en-menores-de-edad-y-en-personas-embarazadas/" rel="noopener">Conoce los riesgos</a>
+      <div class="agegate__step" data-agegate-step="minor" hidden>
+        <h2 class="agegate__title" tabindex="-1">Lo sentimos, debes ser mayor de edad para acceder al sitio.</h2>
+        <!-- Leyenda basada en la Ley General de Salud (art. 185 Bis) -->
+        <p class="agegate__text">El consumo de bebidas alcohólicas en cualquier cantidad por menores de edad es nocivo para la salud.</p>
+        <a class="btn" href="https://alcoholinformate.org.mx/cero-consumo-de-alcohol-en-menores-de-edad-y-en-personas-embarazadas/" rel="noopener">Conoce los riesgos</a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- WhatsApp flotante en celular (zona del pulgar). WHATSAPP PENDIENTE -->
-<a class="mlt-wa d-md-none" href="https://wa.me/523334930599" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+<!-- WhatsApp flotante en celular (zona del pulgar) -->
+<a class="whatsapp d-md-none" href="https://wa.me/523334930599" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="icon icon-whatsapp" aria-hidden="true"></i></a>
 
 
 <!-- ============================================================
      HEADER
-     navbar-expand-md = menú colapsado (hamburguesa) en celular,
-     abierto desde md (768px)
+     Menú colapsado (hamburguesa) en celular, abierto desde 768px.
+     La apertura del menú y del selector de idioma está en main.js.
      ============================================================ -->
-<!-- sticky-top: utilidad de Bootstrap que deja el header fijo arriba al hacer scroll -->
-<header class="mlt-header sticky-top">
-  <nav class="navbar navbar-expand-md py-2" aria-label="Principal">
+<!-- sticky-top: deja el header fijo arriba al hacer scroll -->
+<header class="site-header sticky-top">
+  <nav class="navbar py-2" aria-label="Principal">
     <div class="container-xxl flex-md-column position-relative">
 
-      <a class="navbar-brand m-0 mx-md-auto py-2" href="index.html">
-        <img class="mlt-header__logo" src="assets/svg/logo-header.svg" alt="Maltraña" width="493" height="79">
+      <a class="navbar__brand m-0 mx-md-auto py-2" href="index.html">
+        <img class="site-header__logo" src="assets/svg/logo-header.svg" alt="Maltraña" width="493" height="79">
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mlt-nav" aria-controls="mlt-nav" aria-expanded="false" aria-label="Abrir menú">
-        <span class="navbar-toggler-icon"></span>
+      <button class="navbar__toggler" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar__toggler-icon"></span>
       </button>
 
-      <div class="collapse navbar-collapse justify-content-md-center w-100 mt-md-3" id="mlt-nav">
-        <ul class="navbar-nav align-items-md-center">
-          <li class="nav-item"><a class="nav-link" href="raicilla.html">Raicilla</a></li>
-          <li class="nav-item"><a class="nav-link" href="raicillas-maltrana.html">Raicillas Maltraña</a></li>
-          <li class="nav-item"><a class="nav-link" href="empresa.html">Empresa</a></li>
-          <li class="nav-item"><a class="nav-link" href="distribucion.html">Distribución</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-          <!-- Experiencias: menú desplegable desactivado por ahora (las experiencias se
-               enlazan desde el footer y el mosaico de Inicio). Para activarlo, quitar el
-               comentario y colocar este <li> donde deba ir en el menú.
-          <li class="nav-item dropdown dropdown-center">
-            <button class="nav-link dropdown-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">Experiencias</button>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="catas.html">Catas</a></li>
-              <li><a class="dropdown-item active" aria-current="page" href="cocteleria.html">Coctelería</a></li>
-              <li><a class="dropdown-item" href="ruta-de-la-raicilla.html">Ruta de la Raicilla</a></li>
-            </ul>
-          </li>
-          -->
+      <div class="navbar__collapse justify-content-md-center w-100 mt-md-3" id="site-nav">
+        <ul class="navbar__nav align-items-md-center">
+          <li class="navbar__item"><a class="navbar__link" href="raicilla.html">Raicilla</a></li>
+          <li class="navbar__item"><a class="navbar__link" href="raicillas-maltrana.html">Raicillas Maltraña</a></li>
+          <li class="navbar__item"><a class="navbar__link" href="empresa.html">Empresa</a></li>
+          <li class="navbar__item"><a class="navbar__link" href="distribucion.html">Distribución</a></li>
+          <li class="navbar__item"><a class="navbar__link" href="contacto.html">Contacto</a></li>
         </ul>
 
         <!-- WhatsApp + redes + idioma: dentro del menú en celular, arriba a la derecha en escritorio -->
-        <div class="mlt-header__utils">
-          <ul class="mlt-social">
-            <li><a class="mlt-social__wa" href="https://wa.me/523334930599" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a></li>
-            <li><a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
-            <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        <div class="site-header__utils">
+          <ul class="social">
+            <li><a class="social__whatsapp" href="https://wa.me/523334930599" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="icon icon-whatsapp" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/CasaMaltranaRaicilla" target="_blank" rel="noopener" aria-label="Facebook"><i class="icon icon-facebook" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/raicillamaltrana" target="_blank" rel="noopener" aria-label="Instagram"><i class="icon icon-instagram" aria-hidden="true"></i></a></li>
           </ul>
-          <!-- Selector de idioma: dropdown de Bootstrap -->
-          <div class="dropdown">
-            <button class="mlt-lang dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" lang="en">
-              English
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end mlt-lang__menu">
-              <li>
-                <a class="dropdown-item active" href="cocteleria.html" lang="es" hreflang="es" aria-current="true">
-                  Español
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item" href="#" lang="en" hreflang="en">
-                  English
-                </a>
-              </li>
-            </ul>
-          </div>
+          <!-- Idioma: enlace a la versión en inglés -->
+          <a class="lang" href="#" lang="en" hreflang="en">English</a>
         </div>
       </div>
     </div>
@@ -131,23 +96,23 @@
 </header>
 
 <main>
-  <section class="mlt-page-hero mlt-page-hero--compact mlt-page-hero--photo">
-    <picture class="mlt-page-hero__bg" aria-hidden="true">
-      <source type="image/avif" srcset="assets/img/cocteleria/hero.avif">
-      <img src="assets/img/cocteleria/hero.webp" alt="" width="1600" height="1066">
+  <section class="page-hero page-hero--compact page-hero--photo">
+    <picture class="page-hero__bg" aria-hidden="true">
+      <source type="image/avif" srcset="img/cocteleria/hero.avif">
+      <img src="img/cocteleria/hero.webp" alt="" width="1600" height="1066">
     </picture>
     <div class="container-xxl text-center">
       <nav aria-label="Ruta de navegación">
-        <ol class="breadcrumb mlt-breadcrumb justify-content-center"><li class="breadcrumb-item">Experiencias</li><li class="breadcrumb-item active" aria-current="page">Coctelería</li></ol>
+        <ol class="breadcrumb justify-content-center"><li class="breadcrumb__item">Experiencias</li><li class="breadcrumb__item active" aria-current="page">Coctelería</li></ol>
       </nav>
-      <h1 class="mlt-page-hero__title">Coctelería</h1>
-      <img class="mlt-page-hero__ornament" src="assets/svg/ornamento.svg" alt="" width="399" height="94">
+      <h1 class="page-hero__title">Coctelería</h1>
+      <img class="page-hero__ornament" src="assets/svg/ornamento.svg" alt="" width="399" height="94">
     </div>
   </section>
   <!-- Presentación de la carta (va fuera de la portada para que todas las portadas midan lo mismo) -->
-  <section class="mlt-section mlt-section--intro" aria-label="Presentación">
+  <section class="section section--intro" aria-label="Presentación">
     <div class="container-xxl">
-      <div class="mlt-prose-block mlt-prose-block--center mlt-prose-block--wide">
+      <div class="prose-block prose-block--center prose-block--wide">
         <p>Un portafolio curado que entrelaza la tradición artesanal de nuestra Raicilla Premium con las visiones vanguardistas de las barras más prestigiosas del país. Cada cóctel se acompaña de una representación visual única ajustada a su perfil cromático y sensorial.</p>
       </div>
     </div>
@@ -160,280 +125,280 @@
        Fuente: PDF "Portafolio exclusivo ilustrado de coctelería".
        Los PRECIOS del PDF no se publican.
        ============================================================ -->
-  <!-- Carta en tema claro (fondo crema, texto verde oscuro, acentos dorados) -->
-  <div class="mlt-carta" data-bs-theme="light">
-  <nav class="mlt-catnav" id="catnav" aria-label="Categorías de cócteles">
+  <!-- Carta con fondo crema, texto verde oscuro y acentos dorados -->
+  <div class="carta">
+  <nav class="category-nav" id="catnav" aria-label="Categorías de cócteles">
     <div class="container-xxl">
-      <ul class="mlt-catnav__list">
-        <li><a class="mlt-catnav__link active" href="#cat-frescos"><span class="mlt-catnav__name">Frescos y cítricos</span></a></li>
-        <li><a class="mlt-catnav__link" href="#cat-autor"><span class="mlt-catnav__name">Perfiles de autor y especiados</span></a></li>
-        <li><a class="mlt-catnav__link" href="#cat-botanicos"><span class="mlt-catnav__name">Botánicos y vanguardia verde</span></a></li>
-        <li><a class="mlt-catnav__link" href="#cat-experimentales"><span class="mlt-catnav__name">Experimentales y notas de tierra</span></a></li>
+      <ul class="category-nav__list">
+        <li><a class="category-nav__link active" href="#cat-frescos"><span class="category-nav__name">Frescos y cítricos</span></a></li>
+        <li><a class="category-nav__link" href="#cat-autor"><span class="category-nav__name">Perfiles de autor y especiados</span></a></li>
+        <li><a class="category-nav__link" href="#cat-botanicos"><span class="category-nav__name">Botánicos y vanguardia verde</span></a></li>
+        <li><a class="category-nav__link" href="#cat-experimentales"><span class="category-nav__name">Experimentales y notas de tierra</span></a></li>
       </ul>
     </div>
   </nav>
-  <div class="mlt-section mlt-catmenu">
+  <div class="section category-menu">
     <div class="container-xxl">
-      <section class="mlt-catgroup" id="cat-frescos" aria-labelledby="t-frescos">
-        <h2 class="mlt-catgroup__title" id="t-frescos">Frescos y cítricos</h2>
-        <div class="mlt-cocktails">
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Chica Fresa</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Lolo andares</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + puré de fresa, vermut seco, miel de agave y limón amarillo.</p>
+      <section class="category-group" id="cat-frescos" aria-labelledby="t-frescos">
+        <h2 class="category-group__title" id="t-frescos">Frescos y cítricos</h2>
+        <div class="cocktails">
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Chica Fresa</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Lolo andares</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + puré de fresa, vermut seco, miel de agave y limón amarillo.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Golden star</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Skybar</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> 1 ½ oz + carambola 1 rebanada y ½ oz + miel de agave ½ oz + jugo de maracuyá ¾ oz + jugo de piña ¾ oz + costra de sal volcánica.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Golden star</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Skybar</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> 1 ½ oz + carambola 1 rebanada y ½ oz + miel de agave ½ oz + jugo de maracuyá ¾ oz + jugo de piña ¾ oz + costra de sal volcánica.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Puerca Amarilla</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Miguel en Punto Puerco</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + maracuyá + jugo de toronja + jarabe de romero + jugo de limón.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Puerca Amarilla</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Miguel en Punto Puerco</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + maracuyá + jugo de toronja + jarabe de romero + jugo de limón.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">De la tierra</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Veneno restaurante</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + Jarabe de tomillo, jengibre, rábano, jugo de sandía, jugo de limón y jugo de piña.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">De la tierra</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Veneno restaurante</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + Jarabe de tomillo, jengibre, rábano, jugo de sandía, jugo de limón y jugo de piña.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Maltra honey</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Sangrantino y La Pasta</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> 30ml + controy 30ml, limón real, limón sin semilla y miel de agave.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Maltra honey</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Sangrantino y La Pasta</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> 30ml + controy 30ml, limón real, limón sin semilla y miel de agave.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Raicilla Tropical</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Skybar | Jefe de barra: Arnold</p>
-            <p class="mlt-cocktail__recipe">Maltraña Raicilla<span class="mlt-reg">®</span> + controy, piña, mango, maracuyá, menta, jarabe de agave y limón.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="mlt-catgroup" id="cat-autor" aria-labelledby="t-autor">
-        <h2 class="mlt-catgroup__title" id="t-autor">Perfiles de autor y especiados</h2>
-        <div class="mlt-cocktails">
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Raíz de Diablo</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Lolo andares</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + aperol, licor de chile ancho, biter de habanero, jugo de limón y jarabe para endulzar.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Pepino Spicy</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Cortazar</p>
-            <p class="mlt-cocktail__recipe">2oz Raicilla Maltraña<span class="mlt-reg">®</span> + 1oz licor de chile ancho reyes verde + miel de agave + 2 rebanadas de pepino y 2 de chile serrano macerados y colados.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Izakaya bar</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Izakaya bar (Plaza La Perla) | Mixólogo: Mani</p>
-            <p class="mlt-cocktail__recipe">1 ½ oz Raicilla Maltraña<span class="mlt-reg">®</span> 45ml + 2oz Cordial de Piña con Habanero + 1oz de Jugo de limón + Topping de Agua Mineral.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Cantarito Spicy</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Miguel en Punto Puerco</p>
-            <p class="mlt-cocktail__recipe">(Vaso de 14oz) 2 oz Raicilla Maltraña<span class="mlt-reg">®</span> 45ml + 1 Rodaja chile serrano + 1/2 oz limón + pizca de Sal + hielo + 3 oz naranja natural + 3 oz toronja natural + topping de squirt.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Izakaya bar</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Many</p>
-            <p class="mlt-cocktail__recipe">1 1/2 oz Raicilla Maltraña<span class="mlt-reg">®</span> 45ml + 2oz Cordial de Piña con Habanero + 1oz de Jugo de limón + Topping de Agua Mineral.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">De Mascota a la copa</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> SSAM</p>
-            <p class="mlt-cocktail__recipe">Experiencia de 3 cócteles: El Origen (pura con limón y jengibre), El Camino (versión del Maltraño) y La Evolución (con toronja, limón, agave y jengibre).</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Talpa</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Casa Luna | Jefe de barra: Sebastián Rodríguez</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + jarabe de guayaba, maracuyá, biter de cacao, tintura de café y solución salina.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Raicilla Tropical</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Skybar | Jefe de barra: Arnold</p>
+            <p class="cocktail__recipe">Maltraña Raicilla<span class="registered">®</span> + controy, piña, mango, maracuyá, menta, jarabe de agave y limón.</p>
             </div>
           </article>
         </div>
       </section>
-      <section class="mlt-catgroup" id="cat-botanicos" aria-labelledby="t-botanicos">
-        <h2 class="mlt-catgroup__title" id="t-botanicos">Botánicos y vanguardia verde</h2>
-        <div class="mlt-cocktails">
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Maltraña verde</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Lolo andares</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + jugo de tomatillo, miel de agave y limón.</p>
+      <section class="category-group" id="cat-autor" aria-labelledby="t-autor">
+        <h2 class="category-group__title" id="t-autor">Perfiles de autor y especiados</h2>
+        <div class="cocktails">
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Raíz de Diablo</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Lolo andares</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + aperol, licor de chile ancho, biter de habanero, jugo de limón y jarabe para endulzar.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">The green Ritual</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Skybar</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> 1 ½ oz + St Germain ¾ oz + vino tinto 1 oz + limón real ¾ oz + miel de agave ½ oz + brillo dorado + colorante verde + incrusta de Jamaica.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Pepino Spicy</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Cortazar</p>
+            <p class="cocktail__recipe">2oz Raicilla Maltraña<span class="registered">®</span> + 1oz licor de chile ancho reyes verde + miel de agave + 2 rebanadas de pepino y 2 de chile serrano macerados y colados.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Dalia</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Hueso</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> 1 ½ oz + licor de hierbas + cordial de ciruela amarilla + jugo de limón + jugo de toronja + jugo de piña.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Izakaya bar</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Izakaya bar (Plaza La Perla) | Mixólogo: Mani</p>
+            <p class="cocktail__recipe">1 ½ oz Raicilla Maltraña<span class="registered">®</span> 45ml + 2oz Cordial de Piña con Habanero + 1oz de Jugo de limón + Topping de Agua Mineral.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Jaguar</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Skybar | Jefe de barra: Arnold</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + St Germain, vino espumoso, limón real, maracuyá y granadina.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Cantarito Spicy</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Miguel en Punto Puerco</p>
+            <p class="cocktail__recipe">(Vaso de 14oz) 2 oz Raicilla Maltraña<span class="registered">®</span> 45ml + 1 Rodaja chile serrano + 1/2 oz limón + pizca de Sal + hielo + 3 oz naranja natural + 3 oz toronja natural + topping de squirt.</p>
             </div>
           </article>
-        </div>
-      </section>
-      <section class="mlt-catgroup" id="cat-experimentales" aria-labelledby="t-experimentales">
-        <h2 class="mlt-catgroup__title" id="t-experimentales">Experimentales y notas de tierra</h2>
-        <div class="mlt-cocktails">
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Fungi King</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Isaac Hueso</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + Coñac + Limoncello hecho en casa + Maíz dulce + Huitlacoche + Agave Syrup.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Izakaya bar</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Many</p>
+            <p class="cocktail__recipe">1 1/2 oz Raicilla Maltraña<span class="registered">®</span> 45ml + 2oz Cordial de Piña con Habanero + 1oz de Jugo de limón + Topping de Agua Mineral.</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Funky Fngui</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Isaac Hueso</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + Vermouth artesano + Amargo de menta + Baño de mantequilla + Hongos + Hierbas.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">De Mascota a la copa</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> SSAM</p>
+            <p class="cocktail__recipe">Experiencia de 3 cócteles: El Origen (pura con limón y jengibre), El Camino (versión del Maltraño) y La Evolución (con toronja, limón, agave y jengibre).</p>
             </div>
           </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Honguillo</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Isaac Hueso</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + expresso + Mermelada de hongos, piña y nuez + Licor de hinojo + Menta.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Elote Ancestral Malteado</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Diego Mendoza Vidanta</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> 45ml + jarabe de tortilla 30ml + miel de agave 15ml + jugo de limón 30ml + licor de elote 30ml.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Crema de Maíz Envinada</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Diego Mendoza Vidanta</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> 45ml + grand marnier 30ml + mix de elote 150ml + extracto de vainilla 15ml + leche carnation 150ml + cajeta envinada 100gr + elote amarillo 200gr.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Lechón Ahumado</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Miguel en Punto Puerco</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> 45ml + campari + jugo de toronja + jugo de limón + jarabe de romero + ahumado con romero.</p>
-            </div>
-          </article>
-          <article class="mlt-cocktail">
-            <div class="mlt-cocktail__media"><div class="mlt-ph" data-ph="Foto"></div></div>
-            <div class="mlt-cocktail__body">
-            <h3 class="mlt-cocktail__name">Maltraño</h3>
-            <p class="mlt-cocktail__place"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> De la casa</p>
-            <p class="mlt-cocktail__recipe">Raicilla Maltraña<span class="mlt-reg">®</span> + coca cola + squirt + limón + sal de grano.</p>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Talpa</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Casa Luna | Jefe de barra: Sebastián Rodríguez</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + jarabe de guayaba, maracuyá, biter de cacao, tintura de café y solución salina.</p>
             </div>
           </article>
         </div>
       </section>
-      <img class="mlt-carta__ornament" src="assets/svg/ornamento-linea.svg" alt="" width="399" height="94">
+      <section class="category-group" id="cat-botanicos" aria-labelledby="t-botanicos">
+        <h2 class="category-group__title" id="t-botanicos">Botánicos y vanguardia verde</h2>
+        <div class="cocktails">
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Maltraña verde</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Lolo andares</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + jugo de tomatillo, miel de agave y limón.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">The green Ritual</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Skybar</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> 1 ½ oz + St Germain ¾ oz + vino tinto 1 oz + limón real ¾ oz + miel de agave ½ oz + brillo dorado + colorante verde + incrusta de Jamaica.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Dalia</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Hueso</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> 1 ½ oz + licor de hierbas + cordial de ciruela amarilla + jugo de limón + jugo de toronja + jugo de piña.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Jaguar</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Skybar | Jefe de barra: Arnold</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + St Germain, vino espumoso, limón real, maracuyá y granadina.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="category-group" id="cat-experimentales" aria-labelledby="t-experimentales">
+        <h2 class="category-group__title" id="t-experimentales">Experimentales y notas de tierra</h2>
+        <div class="cocktails">
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Fungi King</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Isaac Hueso</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + Coñac + Limoncello hecho en casa + Maíz dulce + Huitlacoche + Agave Syrup.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Funky Fngui</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Isaac Hueso</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + Vermouth artesano + Amargo de menta + Baño de mantequilla + Hongos + Hierbas.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Honguillo</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Isaac Hueso</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + expresso + Mermelada de hongos, piña y nuez + Licor de hinojo + Menta.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Elote Ancestral Malteado</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Diego Mendoza Vidanta</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> 45ml + jarabe de tortilla 30ml + miel de agave 15ml + jugo de limón 30ml + licor de elote 30ml.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Crema de Maíz Envinada</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Diego Mendoza Vidanta</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> 45ml + grand marnier 30ml + mix de elote 150ml + extracto de vainilla 15ml + leche carnation 150ml + cajeta envinada 100gr + elote amarillo 200gr.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Lechón Ahumado</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> Miguel en Punto Puerco</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> 45ml + campari + jugo de toronja + jugo de limón + jarabe de romero + ahumado con romero.</p>
+            </div>
+          </article>
+          <article class="cocktail">
+            <div class="cocktail__media"><div class="photo-placeholder" data-placeholder="Foto"></div></div>
+            <div class="cocktail__body">
+            <h3 class="cocktail__name">Maltraño</h3>
+            <p class="cocktail__place"><i class="icon icon-geo-alt-fill" aria-hidden="true"></i> De la casa</p>
+            <p class="cocktail__recipe">Raicilla Maltraña<span class="registered">®</span> + coca cola + squirt + limón + sal de grano.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <img class="carta__ornament" src="assets/svg/ornamento-linea.svg" alt="" width="399" height="94">
     </div>
   </div>
   </div>
   <!-- Cierre: navegación hacia las otras experiencias -->
-  <section class="mlt-expcta" aria-labelledby="mas-exp">
-    <picture class="mlt-expcta__bg" aria-hidden="true">
-      <source type="image/avif" srcset="assets/img/experiencias/cta-fondo.avif">
-      <img src="assets/img/experiencias/cta-fondo.webp" alt="" width="1600" height="1066" loading="lazy">
+  <section class="experience-cta" aria-labelledby="mas-exp">
+    <picture class="experience-cta__bg" aria-hidden="true">
+      <source type="image/avif" srcset="img/experiencias/cta-fondo.avif">
+      <img src="img/experiencias/cta-fondo.webp" alt="" width="1600" height="1066" loading="lazy">
     </picture>
     <div class="container-xxl">
-      <div class="mlt-expcta__head">
-        <p class="mlt-eyebrow">Experiencias</p>
-        <h2 class="mlt-h2" id="mas-exp">Sigue explorando</h2>
+      <div class="experience-cta__head">
+        <p class="eyebrow">Experiencias</p>
+        <h2 class="h2" id="mas-exp">Sigue explorando</h2>
       </div>
-      <div class="mlt-expcta__cards">
-          <a class="mlt-expcard mlt-expcard--catas" href="catas.html">
-            <picture class="mlt-expcard__media">
-              <source type="image/avif" srcset="assets/img/catas/hero.avif">
-              <img src="assets/img/catas/hero.webp" alt="" width="1600" height="1066" loading="lazy">
+      <div class="experience-cta__cards">
+          <a class="experience-card" href="catas.html">
+            <picture class="experience-card__media">
+              <source type="image/avif" srcset="img/catas/hero.avif">
+              <img src="img/catas/hero.webp" alt="" width="1600" height="1066" loading="lazy">
             </picture>
-            <span class="mlt-expcard__name">Catas</span>
+            <span class="experience-card__name">Catas</span>
             <!-- Mismo ícono que el mosaico de Inicio: agave que se vuelve flecha al pasar el cursor -->
-            <span class="mlt-tile__arrow mlt-expcard__arrow" aria-hidden="true"><img class="mlt-tile__agave" src="assets/svg/agave.svg" alt="" width="20" height="20"><i class="bi bi-arrow-right"></i></span>
+            <span class="tile__arrow experience-card__arrow" aria-hidden="true"><span class="tile__agave icon-agave"></span><i class="icon icon-arrow-right"></i></span>
           </a>
-          <a class="mlt-expcard mlt-expcard--ruta-de-la-raicilla" href="ruta-de-la-raicilla.html">
-            <picture class="mlt-expcard__media">
-              <source type="image/avif" srcset="assets/img/ruta/ruta-raicilla.avif">
-              <img src="assets/img/ruta/ruta-raicilla.webp" alt="" width="1600" height="1066" loading="lazy">
+          <a class="experience-card experience-card--ruta-de-la-raicilla" href="ruta-de-la-raicilla.html">
+            <picture class="experience-card__media">
+              <source type="image/avif" srcset="img/ruta/ruta-raicilla.avif">
+              <img src="img/ruta/ruta-raicilla.webp" alt="" width="1600" height="1066" loading="lazy">
             </picture>
-            <span class="mlt-expcard__name">Ruta de la Raicilla</span>
+            <span class="experience-card__name">Ruta de la Raicilla</span>
             <!-- Mismo ícono que el mosaico de Inicio: agave que se vuelve flecha al pasar el cursor -->
-            <span class="mlt-tile__arrow mlt-expcard__arrow" aria-hidden="true"><img class="mlt-tile__agave" src="assets/svg/agave.svg" alt="" width="20" height="20"><i class="bi bi-arrow-right"></i></span>
+            <span class="tile__arrow experience-card__arrow" aria-hidden="true"><span class="tile__agave icon-agave"></span><i class="icon icon-arrow-right"></i></span>
           </a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="mlt-footer">
+<footer class="site-footer">
   <div class="container-xxl">
     <div class="row gy-4">
-      <div class="col-12 col-md-3 mlt-footer__brand">
-        <a href="index.html"><img class="mlt-footer__logo" src="assets/svg/logo-oficial.svg" alt="Maltraña Raicilla" width="300" height="280"></a>
+      <div class="col-12 col-md-3 site-footer__brand">
+        <a href="index.html"><img class="site-footer__logo" src="assets/svg/logo-oficial.svg" alt="Maltraña Raicilla" width="300" height="280"></a>
       </div>
 
-      <nav class="col-6 col-md-3 mlt-footer__nav" aria-label="Secciones">
-        <ul class="mlt-footer__list">
+      <nav class="col-6 col-md-3 site-footer__nav" aria-label="Secciones">
+        <ul class="site-footer__list">
           <li><a href="raicilla.html">Raicilla</a></li>
           <li><a href="raicillas-maltrana.html">Raicillas Maltraña</a></li>
           <li><a href="empresa.html">Empresa</a></li>
@@ -442,52 +407,51 @@
       </nav>
 
       <!-- Experiencias: menú padre con sus tres secciones (jerarquía con filete lateral) -->
-      <nav class="col-6 col-md-3 mlt-footer__nav" aria-labelledby="footer-exp">
-        <p class="mlt-footer__parent" id="footer-exp">Experiencias</p>
-        <ul class="mlt-footer__list mlt-footer__sub">
+      <nav class="col-6 col-md-3 site-footer__nav" aria-labelledby="footer-exp">
+        <p class="site-footer__parent" id="footer-exp">Experiencias</p>
+        <ul class="site-footer__list site-footer__sub">
           <li><a href="catas.html">Catas</a></li>
           <li><a href="cocteleria.html" aria-current="page">Coctelería</a></li>
           <li><a href="ruta-de-la-raicilla.html">Ruta de la Raicilla</a></li>
         </ul>
       </nav>
 
-      <div class="col-12 col-md-3 mlt-footer__contact">
-        <ul class="mlt-footer__list">
+      <div class="col-12 col-md-3 site-footer__contact">
+        <ul class="site-footer__list">
           <li><a href="contacto.html">Contacto</a></li>
-          <li><a class="mlt-footer__mail" href="mailto:contacto@raicilla-maltrana.com">contacto@raicilla-maltrana.com</a></li>
+          <li><a class="site-footer__mail" href="mailto:contacto@raicilla-maltrana.com">contacto@raicilla-maltrana.com</a></li>
         </ul>
-        <ul class="mlt-social mt-1">
-          <li><a class="mlt-social__wa" href="https://wa.me/523334930599" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a></li>
-          <li><a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
-          <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        <ul class="social mt-1">
+          <li><a class="social__whatsapp" href="https://wa.me/523334930599" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="icon icon-whatsapp" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/CasaMaltranaRaicilla" target="_blank" rel="noopener" aria-label="Facebook"><i class="icon icon-facebook" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.instagram.com/raicillamaltrana" target="_blank" rel="noopener" aria-label="Instagram"><i class="icon icon-instagram" aria-hidden="true"></i></a></li>
         </ul>
       </div>
     </div>
 
-    <div class="mlt-divider mt-3" aria-hidden="true">
-      <span class="mlt-divider__line"></span>
-      <img class="mlt-divider__ornament" src="assets/svg/ornamento.svg" alt="" width="399" height="94">
-      <span class="mlt-divider__line"></span>
+    <div class="divider mt-3" aria-hidden="true">
+      <span class="divider__line"></span>
+      <img class="divider__ornament" src="assets/svg/ornamento.svg" alt="" width="399" height="94">
+      <span class="divider__line"></span>
     </div>
 
     <!-- Leyendas sanitarias en un solo párrafo, centrado bajo el ornamento -->
-    <p class="mlt-footer__warnings">Evite el exceso. El exceso en el consumo de este producto es dañino para la salud.</p>
+    <p class="site-footer__warnings">Evite el exceso. El exceso en el consumo de este producto es dañino para la salud.</p>
 
     <!-- Legales juntos como grupo; después, el aviso de derechos -->
-    <div class="mlt-footer__legal d-md-flex align-items-center justify-content-between">
-      <ul class="mlt-footer__legal-links list-unstyled m-0">
+    <div class="site-footer__legal d-md-flex align-items-center justify-content-between">
+      <ul class="site-footer__legal-links m-0">
         <li><a href="privacidad.html">Aviso de Privacidad</a></li>
         <li><a href="terminos.html">Términos de Uso</a></li>
         <li><a href="cookies.html">Política de Cookies</a></li>
         <li><a href="consumo-responsable.html">Consumo Responsable</a></li>
       </ul>
-      <p class="mlt-footer__copy m-0">2026. Maltraña Raicilla. All rights reserved.</p>
+      <p class="site-footer__copy m-0">2026. Maltraña Raicilla. All rights reserved.</p>
     </div>
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="age-gate.js"></script>
-<script src="main.js"></script>
+<script src="js/age-gate.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
